@@ -238,7 +238,7 @@
         <span>April 16, 2026 — Revised May 19, 2026</span>
         <span class="ver">v1.2.0 "MULTI-DEVICE"</span>
         <span>Eric Becker · Fluid Fortune</span><br>
-        <span>DEF CON 34 CFP — Submission ID 1349</span>
+        <span>Submitted to DEF CON 34 CFP — ID 1349</span>
         <span>All claims verifiable against public AGPL-3.0 codebase</span>
       </div>
     </header>
@@ -266,7 +266,7 @@
         <p><em>A note on prior art that is sometimes raised: Sailfish, postmarketOS, KaiOS, and similar handheld Linux distributions run on application processors with MMUs, virtual memory, gigabytes of RAM, and a Linux kernel underneath. This is a different engineering problem entirely. The ESP32-S3 has no MMU, no virtual address spaces, no Linux, and on the most-constrained Pisces Moon target — the Cardputer ADV — 320 KB of total SRAM. The thing that makes those distributions possible on application-processor hardware is the thing that is absent here, which is why this project exists.</em></p>
       </div>
 
-      <p>The proposed DEF CON 34 talk is a 45-minute walk through the engineering record of a multi-app operating system shipping on hardware the industry treats as single-purpose. The audience leaves with three concrete artifacts:</p>
+      <p>This paper was prepared as a DEF CON 34 CFP submission (ID 1349). It documents the engineering record of a multi-app operating system shipping on hardware the industry treats as single-purpose. Three concrete artifacts for anyone working on this class of hardware:</p>
 
       <ol>
         <li><strong>A named architectural protocol they can use immediately</strong> — the SPI Bus Treaty, presented as a four-rule contract that solves a class of bus-arbitration crashes any multi-radio ESP32-S3 project will encounter. Reference implementation is open source.</li>
@@ -274,7 +274,7 @@
         <li><strong>A hardware-enforced ELF sandbox on a non-MMU SoC</strong> — using the ESP32-S3 Permission Management System and a custom Xtensa exception handler. No prior published ESP32-S3 project documents this combination for runtime third-party application isolation under a multi-app OS.</li>
       </ol>
 
-      <p>The demo is live on stage. The codebase is public. The engineering is verifiable in commits and on the devices themselves. There is no theoretical content in the talk — every claim is a piece of code that runs on a $50 device the audience can buy and reproduce.</p>
+      <p>The codebase is public. The engineering is verifiable in commits and on the devices themselves. There is no theoretical content here — every claim is a piece of code that runs on a $50 device anyone can buy and reproduce.</p>
 
       <div class="field-video">
         <div class="field-video-label">Field Validation — Lincoln Heights, Los Angeles</div>
@@ -714,14 +714,14 @@
         <h2 class="s-title">Speaker Note</h2>
       </div>
 
-      <p>I am Eric Becker — independent forge, Fluid Fortune. I have not previously spoken at DEF CON. The technical work in this submission was done over eighteen months on personal hardware in personal time, without institutional support, employer affiliation, or sponsor relationship. The talk is the result.</p>
+      <p>Eric Becker — independent forge, Fluid Fortune. The technical work in this paper was done over eighteen months on personal hardware in personal time, without institutional support, employer affiliation, or sponsor relationship. It was submitted to DEF CON 34 CFP (ID 1349) and not accepted. The engineering stands on its own terms regardless.</p>
 
-      <p>What I can demonstrate on stage:</p>
+      <p>What is demonstrable on physical hardware:</p>
 
       <ol>
         <li>Three working devices running the operating system this paper describes.</li>
-        <li>The codebase open in an editor, with the engineering decisions referenced live against specific files and line numbers.</li>
-        <li>A live Ghost Engine collection while the talk runs — counters on a back screen, visible to the audience.</li>
+        <li>The codebase, with the engineering decisions verifiable against specific files and line numbers.</li>
+        <li>A live Ghost Engine collection — wardrive counters incrementing continuously while foreground apps run.</li>
         <li>The ELF sandbox enforcement in real time using a deliberately-malformed module loaded from SD.</li>
         <li>Field data from the 83+ session logs, mapped, queryable, inspectable.</li>
       </ol>
@@ -736,7 +736,7 @@
         <li>That the methodology is unique. It is borrowed — from Unix file locking, the Apollo Guidance Computer priority scheduler, Nintendo's N64 RSP time budget. The contribution is applying that pattern to a hardware class where no published prior expression existed.</li>
       </ol>
 
-      <p>The talk lands because the codebase exists, the devices boot, and the engineering survives reading. The submission is offered for review on those terms.</p>
+      <p>The paper stands because the codebase exists, the devices boot, and the engineering survives reading.</p>
     </section>
 
     <!-- COLOPHON -->
@@ -745,7 +745,7 @@
       <p>Eric Becker · <a href="https://fluidfortune.com">Fluid Fortune</a> · <a href="mailto:forge@fluidfortune.com">forge@fluidfortune.com</a></p>
       <p>GitHub: <a href="https://github.com/FluidFortune">github.com/FluidFortune</a></p>
       <p>Licensed under AGPL-3.0. All technical claims verifiable against the public codebase.</p>
-      <p>DEF CON 34 CFP — Submission ID 1349.</p>
+      <p>Submitted to DEF CON 34 CFP — ID 1349. Not accepted.</p>
     </div>
 
   </main>
