@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engineering Record | Pisces Moon OS — ESP32-S3 Reference Architecture</title>
-  <meta name="description" content="The Pisces Moon OS Engineering Record — eight architectural patterns hardened into platform-level disciplines across three ESP32-S3 deployment targets including the no-PSRAM Cardputer ADV. Reference architecture document.">
+  <meta name="description" content="The Pisces Moon OS Engineering Record — eight architectural patterns hardened into platform-level disciplines across a six-device fleet including the no-PSRAM Cardputer ADV. Reference architecture document.">
   <link rel="canonical" href="https://fluidfortune.com/engineering-record.html">
 
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://fluidfortune.com/engineering-record.html">
   <meta property="og:title" content="Engineering Record | Pisces Moon OS — ESP32-S3 Reference Architecture">
-  <meta property="og:description" content="Eight architectural patterns proven across three ESP32-S3 devices. The chip is more capable than the marketing implies — when the operating system is real.">
+  <meta property="og:description" content="Eight architectural patterns proven across a six-device fleet. The chip is more capable than the marketing implies — when the operating system is real.">
   <meta property="og:image" content="https://fluidfortune.com/courtjester.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,6 +166,7 @@
     <a href="spi-bus-treaty.html" class="ext"><span class="num">↗</span>SPI Bus Treaty</a>
     <a href="device-architecture.html" class="ext"><span class="num">↗</span>Device Architecture</a>
     <a href="mesh-state.html" class="ext"><span class="num">↗</span>Mesh State</a>
+    <a href="signals-atlas.html" class="ext"><span class="num">↗</span>Signals Atlas</a>
     <div class="toc-divider"></div>
     <div class="toc-divider-label">Project</div>
     <a href="pisces-moon.html" class="ext"><span class="num">↗</span>Pisces Moon OS</a>
@@ -233,7 +234,7 @@
     <section class="s" id="targets">
       <div class="s-header"><div class="s-num">III.</div><h2 class="s-title">Three Deployment Targets</h2></div>
 
-      <p>Pisces Moon OS v1.2.0 ships on three Tier 1 ESP32-S3 devices spanning the entire memory tier of the chip class. The same operating system, the same Treaty, the same Ghost Engine architecture, the same application contract — across all three.</p>
+      <p>Pisces Moon OS v1.2.1 ships across a six-device fleet: three keyboard handhelds spanning the entire memory tier of the ESP32-S3 chip class, plus three touch kiosks. The same operating system, the same Treaty, the same Ghost Engine architecture, the same application contract — across the fleet.</p>
 
       <div class="table-wrap">
         <table>
@@ -320,7 +321,7 @@
             <tr><td>2</td><td>Memory exhaustion under simultaneous workloads</td><td>T-Deck Plus</td><td>PSRAM heap redirect</td></tr>
             <tr><td>3</td><td>Dual-core SD synchronization corruption</td><td>T-Deck Plus</td><td>SPI Bus Treaty + radio flag</td></tr>
             <tr><td>4</td><td>Dense RF environment instability</td><td>T-Deck Plus</td><td>Buffer sizing + drain loops</td></tr>
-            <tr><td>5</td><td>Security architecture under Treaty constraints</td><td>T-Deck Plus</td><td>Sector-overwrite Nuke</td></tr>
+            <tr><td>5</td><td>Security architecture under Treaty constraints</td><td>T-Deck Plus</td><td>Logical-wipe Nuke</td></tr>
             <tr><td>6</td><td>GPS module variation across batches</td><td>T-Deck Plus</td><td>Baud auto-detection</td></tr>
             <tr><td>7</td><td>GPIO 21 dual-function collision</td><td>T-LoRa Pager port</td><td>Conditional compilation</td></tr>
             <tr><td>8</td><td>SPI bus state corruption at boot</td><td>T-LoRa Pager port</td><td>Lazy boot init + cold SPI restart</td></tr>
@@ -362,13 +363,15 @@
     <section class="s" id="next">
       <div class="s-header"><div class="s-num">VII.</div><h2 class="s-title">What's Next</h2></div>
 
-      <p><strong>ESP32-P4 (alpha).</strong> First boot May 13, 2026. RISC-V dual HP cores at 360MHz, LP Sentinel Core at 40MHz, 32MB HEX PSRAM, MIPI-DSI display, ESP32-C6 radio coprocessor via SDIO. The Ghost Engine moves to dedicated silicon. The UART Peripheral Map replaces the SPI Bus Treaty as the P4 shared-resource protocol. The methodology generalizes; the specific protocol changes to match the hardware. 57 apps registered. Launcher rendering. Touch navigation operational. Pisces Moon P4 v1.2.0-alpha.</p>
+      <p><strong>ESP32-P4 (alpha).</strong> First boot May 13, 2026. RISC-V dual HP cores at 360MHz, LP Sentinel Core at 40MHz, 32MB HEX PSRAM, MIPI-DSI display, ESP32-C6 radio coprocessor via SDIO. The Ghost Engine moves to dedicated silicon. The UART Peripheral Map replaces the SPI Bus Treaty as the P4 shared-resource protocol. The methodology generalizes; the specific protocol changes to match the hardware. Launcher rendering. Touch navigation operational. Pisces Moon P4 v1.2.0-alpha.</p>
 
       <p><strong>Heltec V4 (near-term).</strong> Heltec ESP32 LoRa V4 with touch screen case — ESP32-S3R2, 2 MB PSRAM, 16 MB flash, SX1262 +27dBm, multi-constellation GPS, 2800mAh battery, solar charging support. A stationary deployment variant; documentation forthcoming after firmware validation completes.</p>
 
-      <p><strong>Honest v1.2.0 nuke limitation.</strong> A v1.2.0 audit identified that the nuke's hardcoded target list in <code>security_config.h</code> does not match the wardrive's actual session-numbered output paths. v1.2.0 nuke covers Ghost Partition index files; wardrive CSVs survive. The right shape for the fix — dynamic discovery of sensitive files at SD root and under known directories rather than maintaining a hardcoded list — is identified; research on the cleanest implementation is ongoing.</p>
+      <p><strong>Nuke behavior (v1.2.1).</strong> The nuke is a logical wipe. It removes the Ghost Partition index files and dynamically scans both partitions for wardrive session files, deleting each one it finds. An earlier revision of this record described a v1.2.0 target-list gap and a sector-level zero-overwrite; the dynamic scan closes the gap, and the zero-overwrite claim was not supported by the shipped code and has been withdrawn.</p>
 
-      <p><strong>Honest v1.2.0 security limitations.</strong> v1.2.0 nuke, against the files it currently targets, defeats software file-recovery tools (PhotoRec, Recuva, TestDisk) — no sector structure remains to reconstruct from the targeted files. It does not defeat chip-off NAND forensics due to SD controller wear-leveling: an overwritten logical sector may leave its physical NAND block intact but unmapped. Additionally, the PIN compiled into <code>firmware.bin</code> is extractable via <code>esptool.py read_flash</code> on devices without Secure Boot v2 + Flash Encryption enabled. The architectural answer to both gaps points toward an encrypted Ghost Partition with key destruction (making data irrecoverable regardless of wear-leveling) and Secure Boot v2 + Flash Encryption for production deployments. Both are research-ongoing and will land when verified end-to-end, not on a fixed release timeline. A full MFA unlock-key flow is currently deferred in v1.2.0 source.</p>
+      <p><strong>Honest security limitations.</strong> The nuke does not overwrite sectors, so software recovery tools such as PhotoRec may still recover deleted files, and chip-off NAND forensics can read blocks that wear-leveling left behind. Additionally, the PIN compiled into <code>firmware.bin</code> is extractable via <code>esptool.py read_flash</code> on devices without Secure Boot v2 + Flash Encryption enabled. The architectural answer points toward an encrypted Ghost Partition with key destruction and Secure Boot v2 + Flash Encryption for production deployments. Both are research-ongoing, not shipped features. The v1.2.1 unlock-key second factor is restored: a wrong key silently falls back to Student Mode.</p>
+
+      <p><strong>The field record, audited (November 2026; built, not flashed).</strong> The <a href="signals-atlas.html">Signals Atlas</a> read every wardrive log from March to November 2026 as one dataset and applied the methodology to the logs themselves. The constraint it named: a log that records a position but nothing about how the position was obtained cannot explain its own errors. One twelve-minute stretch put a parked T-Deck 556 km away while it kept hearing the networks around it, and nothing in the file could say why. The protocol that followed is a location guard with written rules: no stale, estimated or impossible fix is logged, and a jump the surrounding WiFi contradicts is held. Alongside it, WarDrive now writes a per-session GNSS quality log, estimates its own accuracy, and feeds the GPS parser through one lock, which removes a Cardputer fault that tore coordinates in half. This work compiles for the T-Deck Plus, T-LoRa Pager and Cardputer ADV and passes host tests. It is not flashed, not released, and not yet proven on a drive.</p>
 
       <p><strong>Tier 2 deployment record.</strong> The Linux distribution (Pisces Moon Linux), Android APK, Luckfox Pico 86 Panel, and cross-platform Trojan Horse application runtime have their own engineering record. They will be documented separately when the work to consolidate them reaches the same level of formal architectural completeness as the ESP32-S3 work documented here.</p>
     </section>

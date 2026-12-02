@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sovereignty White Paper | Pisces Moon OS — The SPI Bus Treaty &amp; Eleven Engineering Problems</title>
-  <meta name="description" content="Technical white paper documenting eleven engineering problems solved while building Pisces Moon OS — a multi-app handheld operating system shipping on three ESP32-S3 deployment targets including the no-PSRAM Cardputer ADV. The SPI Bus Treaty, three-layer ELF sandbox on a non-MMU SoC, and the methodology that produced both.">
+  <meta name="description" content="Technical white paper documenting eleven engineering problems solved while building Pisces Moon OS — a multi-app handheld operating system shipping across a six-device fleet including the no-PSRAM Cardputer ADV. The SPI Bus Treaty, three-layer ELF sandbox on a non-MMU SoC, and the methodology that produced both.">
   <link rel="canonical" href="https://fluidfortune.com/sovereignty.html">
 
   <meta property="og:type" content="article">
@@ -233,7 +233,7 @@
     <header class="masthead">
       <div class="masthead-eyebrow">Pisces Moon OS — Sovereignty White Paper</div>
       <h1 class="masthead-title">The SPI Bus Treaty<br>and Eleven Engineering Problems<br>on the ESP32-S3</h1>
-      <p class="masthead-sub">A multi-app handheld operating system shipping on three deployment targets spanning the entire memory tier of the chip class — including the no-PSRAM Cardputer ADV running four concurrent radios on 320 KB of internal SRAM.</p>
+      <p class="masthead-sub">A multi-app handheld operating system shipping on a six-device ESP32 fleet, with the original three keyboard handhelds spanning the entire memory tier of the chip class — including the no-PSRAM Cardputer ADV running four concurrent radios on 320 KB of internal SRAM.</p>
       <div class="masthead-meta">
         <span>April 16, 2026 — Revised May 19, 2026</span>
         <span class="ver">v1.2.0 "MULTI-DEVICE"</span>
@@ -246,7 +246,7 @@
     <!-- ABSTRACT -->
     <div class="abstract">
       <div class="abstract-label">Abstract</div>
-      <p>This paper documents eleven engineering problems solved while building <strong>Pisces Moon OS</strong> — a multi-app handheld operating system that ships on three ESP32-S3 deployment targets, including the no-PSRAM Cardputer ADV (320 KB internal SRAM, four concurrent radios in active operation). The work produced two architectural artifacts with no prior published equivalent on this hardware class: <strong>the SPI Bus Treaty</strong>, a formal shared-bus arbitration protocol that names and codifies the mutex discipline required for concurrent SD, LoRa, and display operation on a single SPI bus; and <strong>a three-layer hardware-enforced ELF module sandbox</strong> built on the ESP32-S3 Permission Management System and Xtensa exception handler hijacking — a runtime application isolation mechanism on a non-MMU SoC that, to the best of our knowledge, has no published implementation for a general-purpose OS on this hardware.</p>
+      <p>This paper documents eleven engineering problems solved while building <strong>Pisces Moon OS</strong> — a multi-app handheld operating system that ships across a six-device fleet (three keyboard handhelds and three touch kiosks), including the no-PSRAM Cardputer ADV (320 KB internal SRAM, four concurrent radios in active operation). The work produced two architectural artifacts with no prior published equivalent on this hardware class: <strong>the SPI Bus Treaty</strong>, a formal shared-bus arbitration protocol that names and codifies the mutex discipline required for concurrent SD, LoRa, and display operation on a single SPI bus; and <strong>a three-layer hardware-enforced ELF module sandbox</strong> built on the ESP32-S3 Permission Management System and Xtensa exception handler hijacking — a runtime application isolation mechanism on a non-MMU SoC that, to the best of our knowledge, has no published implementation for a general-purpose OS on this hardware.</p>
       <p>The engineering progression is verifiable against a public codebase. Problems 1–6 were discovered on the LilyGo T-Deck Plus during 2025 field operations in dense RF environments (downtown Los Angeles; 80+ access points; 100+ BLE advertisers). Problems 7–9 emerged porting the same OS to the LilyGo T-LoRa Pager — hardware-variant collisions (GPIO 21 dual-function, SPI bus state corruption, lazy session-file creation) that only surface when one OS targets two physically different boards in the same product family. Problem 10 is the platform-wide ELF sandbox. <strong>Problem 11 is the proof the methodology generalizes:</strong> the same architectural patterns ported down to the Cardputer ADV (ESP32-S3FN8 variant, no PSRAM) running concurrent WiFi STA, BLE observer, GPS, and LoRa with 125 KB free heap during active wardrive scanning — on hardware the industry sells for single-purpose firmware.</p>
       <p>This paper presents the eleven problems with their solutions, the architectural methodology those solutions express — <em>name the constraint, document the protocol, make it a platform contract</em> — and the live demonstration plan that walks an audience through the work on physical hardware. The methodology is the contribution. The protocols (SPI Bus Treaty, UART Peripheral Map, lazy app-state allocation) are its expressions.</p>
     </div>
@@ -385,7 +385,7 @@
         </div>
         <div class="pb-solution">
           <div class="pb-label">Solution — with honest limitations</div>
-          <div class="pb-text">Sector-level zero-overwrite of Ghost Partition index files before FAT unlinking, executed under <code>spi_mutex</code> at boot before Ghost Engine spawn. ~1 MB/sec sustained write; a typical session wipes in under 200ms; heavy sessions (2 MB+) take 2–3 seconds. The wipe defeats PhotoRec, Recuva, and TestDisk against the targeted files — no sector structure remains to reconstruct. <strong>Honest v1.2.0 limitation:</strong> the nuke target list in <code>security_config.h</code> hardcodes specific paths and filenames. A v1.2.0 audit identified that the wardrive CSV target paths in the list (<code>/wardrive/wardrive_NN.csv</code>) do not match the wardrive's actual output (<code>/wardrive_NNNN.csv</code> at SD root). v1.2.0 nuke therefore covers the Ghost Partition's index files but leaves wardrive session CSVs on the card. The right shape for the fix — dynamic discovery of sensitive files rather than a hardcoded target list — is identified; research on the cleanest implementation is ongoing. <strong>It does not defeat chip-off NAND forensics</strong> even within targeted files, due to SD controller wear-leveling: when a logical sector is overwritten, the controller may write to a different physical NAND block, leaving the old block intact but unmapped. A forensic lab can desolder the NAND IC and read physical blocks directly. The limitation is documented in the threat model. The architectural answer to both gaps — dynamic target discovery and physical-layer recovery — points toward an encrypted partition with key destruction, where destroying the key makes the data irrecoverable regardless of what wear-leveling retained. Research on this approach is ongoing and will land in a future release when the design is verified end-to-end.</div>
+          <div class="pb-text">A <strong>logical wipe</strong> of the Ghost Partition, executed under <code>spi_mutex</code> so it obeys Treaty discipline. The nuke removes the Ghost Partition index files, then dynamically scans both the hidden and public partitions for wardrive session files (<code>/wardrive_NNNN.csv</code>) and deletes every one it finds, rather than relying on a hardcoded path list. The operation is fast because it is metadata-only. <strong>Honest limitations:</strong> it does <em>not</em> overwrite sectors. Deleted files are no longer visible to the filesystem, but the underlying data may remain recoverable by software tools such as PhotoRec, and, because of SD controller wear-leveling, by chip-off NAND forensics. For a threat model that requires guaranteed destruction, physically destroy the card. An earlier revision of this paper described a sector-level zero-overwrite that defeats PhotoRec; that claim was not supported by the shipped code and has been withdrawn. The architectural answer to both gaps points toward an encrypted partition with key destruction, where destroying the key makes the data irrecoverable regardless of what wear-leveling retained. Research on this approach is ongoing and is not a shipped feature. The v1.2.1 unlock-key second factor is restored: a wrong key silently falls back to Student Mode.</div>
         </div>
       </div>
 
@@ -493,7 +493,7 @@
         </div>
         <div class="pb-solution">
           <div class="pb-label">Solution — three architectural changes</div>
-          <div class="pb-text"><strong>Lazy app-state allocation:</strong> every always-on app buffer was moved from static memory to app-lifetime allocation. Mesh Messenger channel buffers, audio playlists, RetroPack ROM tables, ELF browser app lists, recorder file metadata — all allocated on app entry, released on app exit. The OS no longer reserves RAM for dormant apps. <strong>Result: 81 KB of static memory returned to the heap before the user did anything.</strong> Static footprint dropped 190 KB → 109 KB. Free heap at task spawn: 97 KB → 219 KB.<br><br><strong>WiFi mode-locking with hard teardown:</strong> CLIENT mode (Gemini client) and SCANNER mode (wardrive) made mutually exclusive at the OS level. Mode transitions perform full <code>esp_wifi_stop()</code> and <code>esp_wifi_deinit()</code> teardown before re-init in the new mode. Hardware-honest arbitration, not software-flag arbitration.<br><br><strong>PlatformIO PSRAM-flag isolation:</strong> <code>-DBOARD_HAS_PSRAM</code> defines stripped from the Cardputer build target. The ESP-IDF heap allocator no longer attempts PSRAM allocations that would silently fall through to internal SRAM.<br><br><strong>Verified result (May 2026):</strong> 219 KB free heap after WiFi STA init. 174 KB after NimBLE observer init. <strong>125 KB free heap during active wardrive scanning with 24 BLE devices, 14 WiFi networks, and GPS lock at 27 satellites.</strong> Four concurrent radios. Real-time SD logging. Persistent multi-app state. 47 applications. On a chip with 320 KB total internal SRAM and no PSRAM.<br><br><strong>Two-device mesh validation (bench, May 20, 2026):</strong> Mesh Messenger send/receive confirmed between T-Deck Plus and Cardputer ADV with Cap LoRa-1262 on the LongFast channel, concurrent with active wardrive logging on both devices and SD transcripts written to <code>/mesh_logs/messages.csv</code>. The same Mesh Messenger application, same LoRa protocol, same SPI Bus Treaty discipline, holding across the 8 MB PSRAM and no-PSRAM ends of the chip tier simultaneously.</div>
+          <div class="pb-text"><strong>Lazy app-state allocation:</strong> every always-on app buffer was moved from static memory to app-lifetime allocation. Mesh Messenger channel buffers, audio playlists, RetroPack ROM tables, ELF browser app lists, recorder file metadata — all allocated on app entry, released on app exit. The OS no longer reserves RAM for dormant apps. <strong>Result: 81 KB of static memory returned to the heap before the user did anything.</strong> Static footprint dropped 190 KB → 109 KB. Free heap at task spawn: 97 KB → 219 KB.<br><br><strong>WiFi mode-locking with hard teardown:</strong> CLIENT mode (Gemini client) and SCANNER mode (wardrive) made mutually exclusive at the OS level. Mode transitions perform full <code>esp_wifi_stop()</code> and <code>esp_wifi_deinit()</code> teardown before re-init in the new mode. Hardware-honest arbitration, not software-flag arbitration.<br><br><strong>PlatformIO PSRAM-flag isolation:</strong> <code>-DBOARD_HAS_PSRAM</code> defines stripped from the Cardputer build target. The ESP-IDF heap allocator no longer attempts PSRAM allocations that would silently fall through to internal SRAM.<br><br><strong>Verified result (May 2026):</strong> 219 KB free heap after WiFi STA init. 174 KB after NimBLE observer init. <strong>125 KB free heap during active wardrive scanning with 24 BLE devices, 14 WiFi networks, and GPS lock at 27 satellites.</strong> Four concurrent radios. Real-time SD logging. Persistent multi-app state. Roughly 47 applications at the time of the v1.2.0 validation. On a chip with 320 KB total internal SRAM and no PSRAM.<br><br><strong>Two-device mesh validation (bench, May 20, 2026):</strong> Mesh Messenger send/receive confirmed between T-Deck Plus and Cardputer ADV with Cap LoRa-1262 on the LongFast channel, concurrent with active wardrive logging on both devices and SD transcripts written to <code>/mesh_logs/messages.csv</code>. The same Mesh Messenger application, same LoRa protocol, same SPI Bus Treaty discipline, holding across the 8 MB PSRAM and no-PSRAM ends of the chip tier simultaneously.</div>
         </div>
       </div>
 
@@ -538,45 +538,55 @@
 
       <h3 class="subhead">Two application tiers</h3>
 
-      <p><strong>Tier 1 — Native firmware (ESP32 family).</strong> C/C++, FreeRTOS, direct hardware access. 47–57 applications per device, compiled into the firmware binary. The Ghost Engine, the SPI Bus Treaty, the Ghost Partition, the ELF module runtime, the UART peripheral map — all live at this tier. Tasks pinned to specific cores; mutexes governing shared hardware; real-time constraints enforced at the compiler level.</p>
+      <p><strong>Tier 1 — Native firmware (ESP32 family).</strong> C/C++, FreeRTOS, direct hardware access. Roughly 50 applications per device (the exact set varies by device), compiled into the firmware binary. The Ghost Engine, the SPI Bus Treaty, the Ghost Partition, the ELF module runtime, the UART peripheral map — all live at this tier. Tasks pinned to specific cores; mutexes governing shared hardware; real-time constraints enforced at the compiler level.</p>
 
-      <p><strong>Tier 2 — HTML/JS application layer (x86/ARM, Android, browser).</strong> 77 self-contained HTML files, each single-file and dependency-free where possible. Runs in a browser or Chromium window with no installation. Deploy with <code>cp</code>. Update with <code>git pull</code>. Runs on Linux x86/ARM, Android APK, the Luckfox Pico 86 Panel (RV1106 / Buildroot), and any modern browser. It does not run on ESP32 hardware. It is not the same layer as the native firmware.</p>
+      <p><strong>Tier 2 — HTML/JS application layer (x86/ARM, Android, browser).</strong> 79 self-contained HTML files, each single-file and dependency-free where possible. Runs in a browser or Chromium window with no installation. Deploy with <code>cp</code>. Update with <code>git pull</code>. Runs on Linux x86/ARM, Android APK, the Luckfox Pico 86 Panel (RV1106 / Buildroot), and any modern browser. It does not run on ESP32 hardware. It is not the same layer as the native firmware.</p>
 
-      <h3 class="subhead">Seven deployment targets</h3>
+      <h3 class="subhead">Deployment targets</h3>
 
       <div class="target">
         <div class="target-label">Target 1 — T-Deck Plus ($50) · Tier 1 · Validated</div>
-        <p>LilyGo T-Deck Plus — ESP32-S3 at 240 MHz, 8 MB PSRAM, QWERTY keyboard, LoRa radio, GPS, WiFi, BLE, I2S audio, MicroSD. 49 native applications. The Ghost Engine runs on Core 0 continuously. The SPI Bus Treaty is the architectural standard that makes this possible. ELF module runtime for SD-card app deployment without reflashing. Ghost Partition security with sector-overwrite Nuke.</p>
+        <p>LilyGo T-Deck Plus — ESP32-S3 at 240 MHz, 8 MB PSRAM, QWERTY keyboard, LoRa radio, GPS, WiFi, BLE, I2S audio, MicroSD. The Ghost Engine runs on Core 0 continuously. The SPI Bus Treaty is the architectural standard that makes this possible. ELF module runtime for SD-card app deployment without reflashing. Ghost Partition security with a logical-wipe Nuke.</p>
       </div>
 
       <div class="target">
         <div class="target-label">Target 2 — T-LoRa Pager ($45) · Tier 1 · Validated</div>
-        <p>LilyGo T-LoRa Pager — ESP32-S3 at 240 MHz, 8 MB PSRAM, QWERTY keyboard, LoRa radio, GPS, WiFi, BLE, MicroSD. 52 native applications. Validated alongside the T-Deck in field operation May 2026. The port surfaced Problems 7, 8, and 9 — GPIO collision, SPI bus state corruption, and silent session-file failure. The successful port validates the platform thesis: same OS, same Treaty, same Ghost Engine, two physically different devices in the same product family.</p>
+        <p>LilyGo T-LoRa Pager — ESP32-S3 at 240 MHz, 8 MB PSRAM, QWERTY keyboard, LoRa radio, GPS, WiFi, BLE, MicroSD. Validated alongside the T-Deck in field operation May 2026. The port surfaced Problems 7, 8, and 9 — GPIO collision, SPI bus state corruption, and silent session-file failure. The successful port validates the platform thesis: same OS, same Treaty, same Ghost Engine, two physically different devices in the same product family.</p>
       </div>
 
       <div class="target">
         <div class="target-label">Target 3 — Cardputer ADV ($50) · Tier 1 · Validated</div>
-        <p>M5Stack Cardputer ADV — ESP32-S3FN8, <strong>no PSRAM</strong>, 320 KB internal SRAM, compact keyboard form factor. With the Cap LoRa-1262 expansion: SX1262 LoRa at 27 dBm plus AT6668 multi-constellation GPS. 47 native applications. Problem 11 result. Four concurrent radios in active operation on hardware the industry treats as incapable of running a multi-app OS.</p>
+        <p>M5Stack Cardputer ADV — ESP32-S3FN8, <strong>no PSRAM</strong>, 320 KB internal SRAM, compact keyboard form factor. With the Cap LoRa-1262 expansion: SX1262 LoRa at 27 dBm plus AT6668 multi-constellation GPS. Problem 11 result. Four concurrent radios in active operation on hardware the industry treats as incapable of running a multi-app OS.</p>
       </div>
 
       <div class="target">
-        <div class="target-label">Target 4 — Pisces Moon Linux (free) · Tier 2 · Validated</div>
-        <p>Linux distribution targeting x86 and ARM hardware the industry has declared obsolete. Primary reference: Fujitsu Stylistic Q508 ($50–$100 secondary market). 77 HTML applications across 11 categories running in Chromium, no installation beyond a browser. pm_bridge.py daemon unifies T-Deck radio data with the host machine's own radios. WiGLE 1.4 compatible wardrive output. The application file <em>is</em> the application — copy it, run it.</p>
+        <div class="target-label">Targets 4–6 — C28P, Maxine and NM-CYD-C5 touch kiosks · Tier 1 · v1.2.1</div>
+        <p>v1.2.1 "Court Jester" (May 27, 2026; C5 addendum June 9) brought three touch-first ESP32 kiosks into the same codebase. The <strong>C28P</strong> (LCDWIKI 2.8&quot; ESP32-S3R8, 240×320 portrait, ES8311 audio codec) runs full-duplex voice on SDIO storage, which required a storage HAL. <strong>Maxine</strong> (Sunton ESP32-8048S050C, 5&quot; 800×480 parallel-RGB) runs the same UI at double geometry from a PSRAM framebuffer. The <strong>NM-CYD-C5</strong> (ESP32-C5, RISC-V, dual-band WiFi 6) is the fleet's first RISC-V device and its only 5 GHz radio; it runs a cooperative single-core loop rather than the dual-core Ghost Engine. A Heltec V4 is pinned as a target but has not been brought up on hardware.</p>
       </div>
 
       <div class="target">
-        <div class="target-label">Target 5 — Android APK · Tier 2 · Validated</div>
-        <p>The 77-application HTML suite wrapped as a native Android APK. Thin wrapper, Chromium rendering, local file access, no telemetry. The wardrive runs as a background service — Android handles concurrent processes natively. Swipe out of Pisces Moon and the phone looks like a phone.</p>
+        <div class="target-label">Radio Suite targets — T-Embed CC1101 Plus and Cardputer + Hydra 433 · Tier 1 · In progress</div>
+        <p>Two further build environments add sub-GHz and short-range radio tools. As of the project's own status document (November 2026), these compile and link, and the owner has observed specific behavior on a T-Embed (a 315 MHz analyzer response and saved captures), but full acceptance is not complete: RF performance, infrared behavior and garage-opener activation are unverified. They are listed here for completeness and are not counted as validated targets.</p>
       </div>
 
       <div class="target">
-        <div class="target-label">Target 6 — Luckfox Pico 86 Panel · Tier 2 · Validated</div>
+        <div class="target-label">Target 7 — Pisces Moon Linux (free) · Tier 2 · Validated</div>
+        <p>Linux distribution targeting x86 and ARM hardware the industry has declared obsolete. Primary reference: Fujitsu Stylistic Q508 ($50–$100 secondary market). 79 HTML applications across 11 categories running in Chromium, no installation beyond a browser. pm_bridge.py daemon unifies T-Deck radio data with the host machine's own radios. WiGLE 1.4 compatible wardrive output. The application file <em>is</em> the application — copy it, run it.</p>
+      </div>
+
+      <div class="target">
+        <div class="target-label">Target 8 — Android APK · Tier 2 · Validated</div>
+        <p>The 79-application HTML suite wrapped as a native Android APK. Thin wrapper, Chromium rendering, local file access, no telemetry. The wardrive runs as a background service — Android handles concurrent processes natively. Swipe out of Pisces Moon and the phone looks like a phone.</p>
+      </div>
+
+      <div class="target">
+        <div class="target-label">Target 9 — Luckfox Pico 86 Panel · Tier 2 · Validated</div>
         <p>RV1106-based embedded Linux panel running a Buildroot environment with LVGL. Dedicated serial daemon plus LVGL application layer. A $30–$50 embedded panel running the same sovereign stack as the $350 field device. The application layer adapts to the form factor.</p>
       </div>
 
       <div class="target">
-        <div class="target-label">Target 7 — ESP32-P4 (ELECROW CrowPanel 7") · Tier 1 · Alpha</div>
-        <p>New silicon class: dual RISC-V HP cores at 360 MHz, low-power Sentinel core at 40 MHz, 32 MB HEX PSRAM at 200 MHz, MIPI-DSI output to a 1024×600 display. The Ghost Engine runs on a separate chip entirely — an ESP32-C6 connected via SDIO — in a four-core architecture: Ghost Engine (C6 radio brain), OS Core (HP Core 0), UI Core (HP Core 1), Sentinel Core (LP Core, software PMU). The UART Peripheral Map replaces the SPI Bus Treaty as the P4 shared-resource protocol. The methodology is identical. The hardware constraint is different. 57 apps registered. Launcher rendering. Touch navigation operational. First boot May 13, 2026.</p>
+        <div class="target-label">Target 10 — ESP32-P4 (ELECROW CrowPanel 7") · Tier 1 · Alpha</div>
+        <p>New silicon class: dual RISC-V HP cores at 360 MHz, low-power Sentinel core at 40 MHz, 32 MB HEX PSRAM at 200 MHz, MIPI-DSI output to a 1024×600 display. The Ghost Engine runs on a separate chip entirely — an ESP32-C6 connected via SDIO — in a four-core architecture: Ghost Engine (C6 radio brain), OS Core (HP Core 0), UI Core (HP Core 1), Sentinel Core (LP Core, software PMU). The UART Peripheral Map replaces the SPI Bus Treaty as the P4 shared-resource protocol. The methodology is identical. The hardware constraint is different. Launcher rendering and touch navigation operational as of first boot on May 13, 2026. Still alpha; it lives in its own repository.</p>
       </div>
 
       <h3 class="subhead">Application catalog vs. retail comparison</h3>
@@ -592,7 +602,7 @@
             <tr><td>Passive wardriving</td><td>Continuous, Core 0, background</td><td>Separate device + manual operation</td></tr>
             <tr><td>GPS + RF correlation</td><td>Continuous, automatic</td><td>Separate device or application</td></tr>
             <tr><td>AI integration</td><td>Direct Gemini API, operator-provided key, no intermediary</td><td>Cloud-dependent, vendor-controlled</td></tr>
-            <tr><td>Security partitioning</td><td>PIN-gated Ghost Partition with filesystem-level separation; logical-wipe Nuke (v1.2.0 targets index files; broader coverage and physical-layer hardening are research-ongoing)</td><td>Software-level at best</td></tr>
+            <tr><td>Security partitioning</td><td>PIN-gated Ghost Partition with filesystem-level separation; logical-wipe Nuke (v1.2.1 dynamically deletes wardrive session files on both partitions; broader coverage and physical-layer hardening are research-ongoing)</td><td>Software-level at best</td></tr>
             <tr><td>App deployment</td><td>ELF modules via SD card, no reflash</td><td>Full firmware reflash required</td></tr>
           </tbody>
         </table>
@@ -652,7 +662,7 @@
         <div class="demo-step">
           <div class="ds-num">Step 5 · 3 min</div>
           <div class="ds-title">Nuke under Treaty discipline</div>
-          <div class="ds-body">Ghost Partition index wipe on synthetic demo data. Display shows bytes wiped and elapsed time. PhotoRec attempted post-wipe against the targeted index files — recovers nothing from those files. The v1.2.0 target-list gap (wardrive CSVs not covered by the current hardcoded list) is acknowledged on stage; research on the dynamic-discovery fix is ongoing. Chip-off NAND limitation also acknowledged honestly.</div>
+          <div class="ds-body">Ghost Partition index wipe on synthetic demo data. Display shows bytes wiped and elapsed time. The nuke is a logical wipe and is described as such on stage: files disappear from the filesystem and the dynamic scan removes wardrive session files on both partitions, but sectors are not overwritten, so recovery tools and chip-off forensics remain possible. This limitation is stated plainly.</div>
         </div>
         <div class="demo-step">
           <div class="ds-num">Step 6 · 2 min</div>
@@ -731,7 +741,7 @@
       <ol>
         <li>That mutexes are new — they are not.</li>
         <li>That the ELF sandbox is adversarial-proof — it is not; limitations are documented.</li>
-        <li>That the Nuke defeats nation-state forensics — it does not. v1.2.0 covers Ghost Partition index files; the wardrive CSV target-list gap is acknowledged and research on a dynamic-discovery fix is ongoing. Chip-off NAND recovery remains a real attack vector against wear-leveled flash regardless of target list. The architectural answer points toward an encrypted partition with key destruction; that approach is research-ongoing and will land when the design is verified end-to-end, not on a fixed release timeline.</li>
+        <li>That the Nuke defeats forensics — it does not. It is a logical wipe: it deletes the Ghost Partition index files and, in v1.2.1, dynamically finds and deletes wardrive session files on both partitions, but it does not overwrite sectors. Software recovery tools and chip-off NAND recovery remain real attack vectors. The architectural answer points toward an encrypted partition with key destruction; that approach is research-ongoing and is not a shipped feature.</li>
         <li>That the PIN is unrecoverable. It is not. The PIN is compiled into firmware.bin as a plaintext literal — protected against users with only on-device access, but extractable via <code>esptool.py read_flash</code> by anyone with USB access on devices without Secure Boot v2 + Flash Encryption. Production deployments require Secure Boot v2; enabling it is a one-way eFuse operation and is research-ongoing for production builds.</li>
         <li>That the methodology is unique. It is borrowed — from Unix file locking, the Apollo Guidance Computer priority scheduler, Nintendo's N64 RSP time budget. The contribution is applying that pattern to a hardware class where no published prior expression existed.</li>
       </ol>

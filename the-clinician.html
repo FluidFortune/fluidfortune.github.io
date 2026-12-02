@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Clinician | RF Analysis Workbench</title>
+  <meta name="description" content="The Clinician is a single-file, browser-based analysis workbench for wardrive data: map, statistics, reports, charts, intelligence, a live tab fed by Pisces Link, and Fix Audit, which checks a session's GPS against the radios it heard. AGPL-3.0, from Fluid Fortune.">
+  <link rel="canonical" href="https://fluidfortune.com/the-clinician.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fluidfortune.com/the-clinician.html">
+  <meta property="og:title" content="The Clinician | RF Analysis Workbench">
+  <meta property="og:description" content="Single-file browser workbench that turns wardrive sessions into maps, statistics and reports. Companion to Pisces Moon OS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&display=swap">
+  <style>
+    :root{--black:#050a05;--deep:#0d1117;--surface:#161b22;--border:#30363d;--green:#00ff41;--green-dim:#00c032;--green-mute:#1a3a1a;--amber:#ffb700;--amber-dim:#cc9200;--blue:#58a6ff;--text:#e6edf3;--text-dim:#8b949e;--text-muted:#484f58;--mono:'Share Tech Mono',monospace;--ui:'Inter',sans-serif;--disp:'Orbitron',monospace;--w:860px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--deep);color:var(--text);font-family:var(--ui);line-height:1.7}
+    body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(to bottom,transparent,transparent 2px,rgba(0,0,0,.1) 2px,rgba(0,0,0,.1) 4px);pointer-events:none;z-index:9999}
+    nav{background:var(--black);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+    nav a{font-family:var(--disp);font-size:.75rem;color:var(--green);text-decoration:none;letter-spacing:.12em}
+    nav a.b{font-family:var(--mono);font-size:.68rem;color:var(--text-dim)}
+    nav a:hover{color:#fff}
+    .hero{text-align:center;padding:5rem 1.5rem 3.5rem;max-width:var(--w);margin:0 auto}
+    .kick{font-family:var(--mono);font-size:.6rem;letter-spacing:.25em;color:var(--amber-dim);margin-bottom:1rem}
+    h1{font-family:var(--disp);font-size:clamp(2rem,7vw,3.6rem);color:#fff;font-weight:900;letter-spacing:.06em;line-height:1.1;margin-bottom:.6rem}
+    h1 span{color:var(--green);text-shadow:0 0 30px rgba(0,255,65,.35)}
+    .tag{font-family:var(--mono);font-size:.8rem;color:var(--text-dim);letter-spacing:.15em;margin-bottom:2rem}
+    .badges{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+    .badge{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;padding:.25rem .75rem;border:1px solid var(--amber-dim);color:var(--amber-dim)}
+    .btn{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;padding:.55rem 1.25rem;text-decoration:none;border:1px solid var(--green-mute);color:var(--green-dim);background:rgba(0,192,50,.05);margin:.25rem}
+    .btn:hover{background:var(--green-mute);color:var(--green)}
+    .btn.p{background:var(--amber-dim);color:var(--black);border-color:var(--amber)}
+    .main{max-width:var(--w);margin:0 auto;padding:0 1.5rem 4rem}
+    .section{border-top:1px solid var(--border);margin-top:3rem;padding-top:3rem}
+    .label{font-family:var(--mono);font-size:.55rem;letter-spacing:.2em;color:var(--text-muted);margin-bottom:.5rem}
+    h2{font-family:var(--disp);font-size:clamp(.95rem,2.5vw,1.2rem);color:var(--amber);letter-spacing:.08em;margin-bottom:1.25rem;line-height:1.3}
+    p{margin-bottom:1.1rem;color:var(--text-dim)}
+    strong{color:var(--text)}
+    code{font-family:var(--mono);font-size:.85em;color:var(--green-dim)}
+    a.i{color:var(--amber-dim);font-family:var(--mono);font-size:.85em}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.25rem 0}
+    .card{border:1px solid var(--border);background:var(--surface);padding:1.1rem 1.25rem;border-top:3px solid var(--green-mute)}
+    .card h3{font-family:var(--disp);font-size:.78rem;color:#fff;letter-spacing:.08em;margin-bottom:.4rem}
+    .card p{font-size:.84rem;margin:0}
+    .wrap{overflow-x:auto;border:1px solid var(--border);margin:1.25rem 0}
+    table{width:100%;border-collapse:collapse;font-size:.82rem;background:var(--surface)}
+    th{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--amber-dim);text-align:left;padding:.6rem .85rem;background:var(--black)}
+    td{padding:.55rem .85rem;border-top:1px solid var(--border);color:var(--text-dim);vertical-align:top}
+    td:first-child{font-family:var(--mono);font-size:.72rem;color:var(--text);white-space:nowrap}
+    .note{border:1px solid var(--border);border-left:3px solid var(--amber-dim);background:var(--surface);padding:1rem 1.25rem;margin:1.5rem 0}
+    .note .nl{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;color:var(--amber-dim);margin-bottom:.5rem}
+    .note p{font-size:.88rem}
+    td.w{white-space:normal}
+    ul.l{margin:0 0 1.1rem 1.2rem;color:var(--text-dim)}
+    ul.l li{margin-bottom:.45rem}
+    footer{border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;font-family:var(--mono);font-size:.62rem;color:var(--text-muted)}
+    footer a{color:var(--green-dim);text-decoration:none}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="https://fluidfortune.com">FLUID FORTUNE</a>
+  <a class="b" href="pisces-moon.html">← PISCES MOON OS</a>
+  <a class="b" href="signals-atlas.html">SIGNALS ATLAS</a>
+</nav>
+
+<div class="hero">
+  <div class="kick">FLUID FORTUNE — ANALYSIS LAYER</div>
+  <h1>THE <span>CLINICIAN</span></h1>
+  <div class="tag">COLLECT IN THE FIELD. DIAGNOSE AT THE DESK.</div>
+  <div class="badges"><span class="badge">SINGLE-FILE HTML</span><span class="badge">AGPL-3.0-OR-LATER</span><span class="badge">COMMERCIAL LICENSE AVAILABLE</span></div>
+  <a class="btn p" href="https://github.com/FluidFortune/the-clinician" target="_blank" rel="noopener">SOURCE ON GITHUB →</a>
+  <a class="btn" href="#fix-audit">FIX AUDIT</a>
+  <a class="btn" href="pisces-moon.html">PISCES MOON OS</a>
+</div>
+
+<div class="main">
+
+  <div class="section" style="margin-top:0;border-top:none;padding-top:0">
+    <div class="label">WHAT IT IS</div>
+    <h2>THE OTHER HALF OF THE PIPELINE</h2>
+    <p>Pisces Moon devices collect: WiFi, BLE and LoRa sightings with GPS, written to session CSVs on an SD card. The Clinician is where those sessions get read. It is one HTML file you open in a browser, drop data into, and get maps, statistics, charts and a written report out of. There is no server, no account and no upload step.</p>
+    <p>It follows the platform's division of labor: <strong>the devices collect, the browser suite analyzes.</strong></p>
+  </div>
+
+  <div class="section">
+    <div class="label">THE PANES</div>
+    <h2>SEVEN WORKSPACES AND A LIVE TAB</h2>
+    <div class="grid">
+      <div class="card"><h3>DATA</h3><p>Import, inspect and filter records. Importers for WiGLE-format and Pisces Moon CSVs, spreadsheets and saved sessions.</p></div>
+      <div class="card"><h3>MAP</h3><p>Plot observations geographically, including heatmap views.</p></div>
+      <div class="card"><h3>STATS</h3><p>Summary statistics over what you have loaded: counts, distributions, encryption and vendor breakdowns.</p></div>
+      <div class="card"><h3>REPORT</h3><p>Turn a session into a written findings document.</p></div>
+      <div class="card"><h3>STUDIO</h3><p>Compose and arrange outputs for presentation.</p></div>
+      <div class="card"><h3>INTEL</h3><p>Enrichment and pattern views over the dataset.</p></div>
+      <div class="card"><h3>CHARTS</h3><p>Charts over the loaded data.</p></div>
+      <div class="card"><h3>LIVE</h3><p>A real-time tab fed by Pisces Link while a device is plugged in.</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="label">THE SUITE</div>
+    <h2>TEN SIBLING TOOLS</h2>
+    <p>Alongside the main workbench sit single-purpose apps, each a single HTML file:</p>
+    <div class="wrap"><table>
+      <thead><tr><th>TOOL</th><th>PURPOSE</th></tr></thead>
+      <tbody>
+        <tr><td>fix_audit</td><td>Check a session's GPS against the radios it heard, and compare two recorders. New in November 2026; see below.</td></tr>
+        <tr><td>anomaly_watch</td><td>Flag unusual devices and changes between sessions, and match known attack-hardware signatures.</td></tr>
+        <tr><td>coverage_mapper</td><td>Map where you have and have not collected.</td></tr>
+        <tr><td>device_census</td><td>Count and classify what was seen.</td></tr>
+        <tr><td>mesh_chat_log</td><td>Review mesh message logs.</td></tr>
+        <tr><td>mesh_planner</td><td>Plan mesh node placement.</td></tr>
+        <tr><td>propagation_atlas</td><td>Study how signals propagate across your data.</td></tr>
+        <tr><td>session_report</td><td>One-session summary report.</td></tr>
+        <tr><td>signal_archaeology</td><td>Dig through older sessions for patterns.</td></tr>
+        <tr><td>spectrum_analyst</td><td>Examine spectrum captures.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="section" id="fix-audit">
+    <div class="label">FIX AUDIT</div>
+    <h2>DID THE GPS TELL THE TRUTH?</h2>
+    <p>A wardrive row is only as good as the position stamped on it, and a bad position looks exactly like a good one in a CSV. Fix Audit checks every session against a second witness: the fixed Wi-Fi access points it heard. A router on a building does not move. If the GPS says the recorder was somewhere its landmarks say it was not, the minute is flagged.</p>
+    <p>The method comes from the <a class="i" href="signals-atlas.html">Signals Atlas</a>, an audit of eight months of Pisces Moon logs that found a twelve-minute stretch where a parked recorder reported itself 556 km away while still hearing its usual networks. Fix Audit makes that check routine.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>TAB</th><th>WHAT IT SHOWS</th></tr></thead>
+      <tbody>
+        <tr><td>Overview</td><td class="w">A health table for every session loaded, with notes: scan ceilings hit, corrupt coordinates, constant accuracy values.</td></tr>
+        <tr><td>Integrity</td><td class="w">Each event where GPS and landmarks disagree, with a verdict and the evidence behind it, and an export of the session without the flagged rows.</td></tr>
+        <tr><td>GNSS</td><td class="w">Satellites, dilution of precision and signal strength over time, read from the GNSS log the new firmware writes, with events shaded.</td></tr>
+        <tr><td>Recorders</td><td class="w">Two recorders on the same trip compared: same-second GPS agreement, overlap in what they heard, signal offset, sweep timing and minutes spent apart.</td></tr>
+        <tr><td>Map</td><td class="w">Tracks, and each event drawn twice: where the GPS put it and where the landmarks put it.</td></tr>
+      </tbody>
+    </table></div>
+    <p>A scan is flagged when the landmarks' signal-weighted centre is more than 500 m from the GPS position and at least three landmarks, two thirds of those heard, are farther away than their signal strength allows. An access point becomes a landmark only when at least two sessions agree on where it is. With a GNSS log alongside, Fix Audit also says why a fix failed: antenna fault, poor geometry, an estimated fix, an indoor fade, or a signal pattern that looks spoofed.</p>
+    <div class="note"><div class="nl">▸ STATUS</div>
+      <p>Fix Audit is tested in Node and a headless browser against synthetic sessions that replay the Atlas findings: the 556 km jump, the corrupt coordinates, the indoor drift, a clean session that must raise nothing, and a two-recorder pair. It has not yet been run on sessions from the new firmware, because that firmware has not been flashed.</p></div>
+  </div>
+
+  <div class="section" id="signatures">
+    <div class="label">ANOMALY WATCH</div>
+    <h2>SIGNATURE CHECKS, DETECTION ONLY</h2>
+    <p>Anomaly Watch gained the checks the Atlas ran by hand:</p>
+    <ul class="l">
+      <li>The Wi-Fi Pineapple address block, Flipper device names and the default network names of attack firmware.</li>
+      <li>An open public-network name broadcast from maker-board hardware, the shape of an evil-twin lure.</li>
+      <li>A public-network name on a hotspot that moved. This one only counts what the recorder's own GPS errors cannot explain: the two sightings must be on one trip, at least a kilometre apart, with the recorder having moved between them and the other networks in range having changed too.</li>
+    </ul>
+    <p>Run over the eight-month record, the hardware signatures matched nothing. The checks report; they do not respond.</p>
+  </div>
+
+  <div class="section">
+    <div class="label">PISCES LINK</div>
+    <h2>LIVE FROM THE DEVICE</h2>
+    <p><code>pisces_link.py</code> is a small host bridge. It reads a connected Cardputer, T-Embed or C5 over USB and streams what the radios hear into the Clinician's LIVE tab, so you can watch collection as it happens rather than waiting for the SD card. It is receive-only and binds to the local machine.</p>
+    <p>The bridge now carries GPS quality with each fix: satellites in view, dilution of precision and an accuracy estimate. An estimated fix is shown but never used to stamp a sighting. The live path has been run end to end against a simulator; <strong>it has not yet been tested with hardware attached.</strong></p>
+  </div>
+
+  <div class="section">
+    <div class="label">HONEST NOTES</div>
+    <h2>WHAT TO KNOW BEFORE YOU LOAD A LOT OF DATA</h2>
+    <div class="note"><div class="nl">▸ NOT FULLY OFFLINE</div>
+      <p>The workbench itself and its core libraries are local. The heatmap layer, spreadsheet import/export and session-bundle features load a few libraries from a public CDN, so those features need a network connection the first time. Core viewing and statistics do not.</p></div>
+    <div class="note"><div class="nl">▸ MIXED-RADIO SESSIONS</div>
+      <p>Pisces Moon session CSVs can contain WiFi, BLE and LoRa rows together, distinguished by a Type column. The wardrive importer reads that column and puts each row in its own tab: WiFi, BLE or LoRa. It also repairs rows split by a comma or line break in a network name, and runs a GPS sanity pass: a fix that is impossible (Null Island, or a jump faster than an airliner) takes the same device's position from elsewhere in the file, or is marked unknown. Where the file carries a real accuracy estimate, localisation weights each sighting by it.</p></div>
+    <div class="note"><div class="nl">▸ DETECT AND UNDERSTAND, NOTHING ELSE</div>
+      <p>The Clinician is an analysis tool. Its risk layer reports encryption posture and configuration to verify. It carries no exploit lookups, no credential lists and nothing that acts on a network. A tool that detects is in scope; a tool that emits an action against a system you do not own is not.</p></div>
+    <p>The wardrive CSV format also differs slightly between device families. The shared specification that tracks these differences lives in the Pisces Moon project.</p>
+  </div>
+
+  <div class="section">
+    <div class="label">LICENSE</div>
+    <h2>OPEN, WITH A COMMERCIAL PATH</h2>
+    <p>The Clinician is released under AGPL-3.0-or-later. Organizations that cannot comply with copyleft can arrange a commercial license through <a class="i" href="mailto:forge@fluidfortune.com">Fluid Fortune</a>.</p>
+  </div>
+
+</div>
+
+<footer>
+  <a href="https://fluidfortune.com">FLUID FORTUNE</a> &nbsp;|&nbsp; <a href="pisces-moon.html">PISCES MOON OS</a> &nbsp;|&nbsp; <a href="signals-atlas.html">SIGNALS ATLAS</a> &nbsp;|&nbsp; <a href="https://github.com/FluidFortune">GITHUB</a> &nbsp;|&nbsp; AGPL-3.0 — NOVEMBER 2026
+</footer>
+</body>
+</html>

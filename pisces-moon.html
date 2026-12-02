@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pisces Moon OS | Sovereign Computing on $50 Hardware</title>
-  <meta name="description" content="Pisces Moon OS v1.2.0 — the first known documented implementation of persistent dual-core background tasking for field intelligence collection on the ESP32-S3. Ghost Engine. SPI Bus Treaty. 52+ firmware apps. 77 HTML apps. Five deployment targets. Lety IDE. $144 total hardware cost.">
+  <meta name="description" content="Pisces Moon OS v1.2.1 'Court Jester' — one codebase, six fleet devices on ESP32 hardware. Ghost Engine, SPI Bus Treaty, offline moving maps, passive WiFi/BLE/LoRa wardriving, a Radio Suite, and The Clinician analysis workbench. Open source, AGPL-3.0.">
   <link rel="canonical" href="https://fluidfortune.com/pisces-moon.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fluidfortune.com/pisces-moon.html">
   <meta property="og:title" content="Pisces Moon OS | Sovereign Computing on $50 Hardware">
-  <meta property="og:description" content="Pisces Moon OS v1.2.0 — the first known documented implementation of persistent dual-core background tasking for field intelligence collection on the ESP32-S3. Ghost Engine. SPI Bus Treaty. 52+ firmware apps. 77 HTML apps. Five deployment targets. Lety IDE. $144 total hardware cost.">
+  <meta property="og:description" content="Pisces Moon OS v1.2.1 'Court Jester' — one codebase, six fleet devices on ESP32 hardware. Ghost Engine, SPI Bus Treaty, offline moving maps, passive WiFi/BLE/LoRa wardriving, and The Clinician analysis workbench. AGPL-3.0.">
   <meta property="og:image" content="https://fluidfortune.com/piscesmoon.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -30,12 +30,9 @@
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
     body{background:var(--deep);color:var(--text);font-family:var(--font-ui);line-height:1.7}
-
-    /* Scanlines */
     body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(to bottom,transparent,transparent 2px,rgba(0,0,0,0.1) 2px,rgba(0,0,0,0.1) 4px);pointer-events:none;z-index:9999}
 
-    /* NAV */
-    nav{background:var(--black);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;z-index:100;backdrop-filter:blur(4px)}
+    nav{background:var(--black);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;z-index:100;backdrop-filter:blur(4px);flex-wrap:wrap}
     nav a{font-family:var(--font-disp);font-size:.75rem;color:var(--green);text-decoration:none;letter-spacing:.12em}
     nav a:hover{color:#fff}
     nav .back{color:var(--text-dim);font-family:var(--font-mono);font-size:.68rem}
@@ -43,7 +40,6 @@
     nav .nav-spacer{flex:1}
     nav .badge{font-family:var(--font-mono);font-size:.55rem;color:var(--amber-dim);border:1px solid var(--amber-dim);padding:.15rem .5rem;letter-spacing:.12em}
 
-    /* HERO */
     .hero{position:relative;overflow:hidden;min-height:70vh;display:flex;align-items:center;justify-content:center}
     .hero-bg{position:absolute;inset:0;background-image:url('IMG_0864.jpeg');background-size:cover;background-position:center center;filter:brightness(.35) saturate(1.1)}
     .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,10,5,.3) 0%,rgba(5,10,5,.6) 60%,var(--deep) 100%)}
@@ -66,46 +62,51 @@
     .btn-ghost{color:var(--text-dim);border-color:var(--border)}
     .btn-ghost:hover{border-color:var(--text-dim);color:var(--text)}
 
-    /* MAIN */
-    .main{max-width:var(--max-w);margin:0 auto;padding:0 1.5rem 6rem}
-
-    /* Section */
+    .main{max-width:var(--max-w);margin:0 auto;padding:0 1.5rem 4rem}
     .section{padding:3.5rem 0 0;border-top:1px solid var(--border);margin-top:3.5rem}
-    .section:first-child{margin-top:2.5rem;border-top:none}
+    .section.first{margin-top:2.5rem;border-top:none;padding-top:0}
     .section-label{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.2em;color:var(--text-muted);margin-bottom:.5rem}
     .section-title{font-family:var(--font-disp);font-size:clamp(.95rem,2.5vw,1.2rem);color:var(--amber);font-weight:700;letter-spacing:.08em;margin-bottom:1.5rem;line-height:1.3}
+    h3.sub{font-family:var(--font-disp);font-size:.8rem;color:#fff;letter-spacing:.1em;margin:2rem 0 .75rem}
 
     p{margin-bottom:1.1rem;color:var(--text-dim);line-height:1.75}
     p:last-child{margin-bottom:0}
     strong{color:var(--text);font-weight:600}
+    a.inline{color:var(--amber-dim);font-family:var(--font-mono);font-size:.85em}
+    a.inline:hover{color:var(--amber)}
+    code{font-family:var(--font-mono);font-size:.85em;color:var(--green-dim)}
 
-    /* Stats rail */
     .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin:2rem 0;border:1px solid var(--border)}
     .stat{background:var(--surface);padding:1.25rem 1rem;text-align:center}
     .stat-num{font-family:var(--font-disp);font-size:clamp(1.2rem,3vw,1.8rem);color:var(--amber);font-weight:900;letter-spacing:.04em;display:block;margin-bottom:.3rem}
     .stat-label{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.15em;color:var(--text-muted)}
 
-    /* Tier cards */
     .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}
     .tier-card{border:1px solid var(--border);background:var(--surface);padding:1.25rem;position:relative;overflow:hidden}
-    .tier-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px}
-    .tier-card:nth-child(1)::before{background:var(--amber-dim)}
-    .tier-card:nth-child(2)::before{background:var(--green-dim)}
-    .tier-card:nth-child(3)::before{background:var(--blue)}
+    .tier-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--amber-dim)}
+    .tier-card.kiosk::before{background:var(--green-dim)}
+    .tier-card.other::before{background:var(--blue)}
     .tier-num{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.2em;color:var(--text-muted);margin-bottom:.3rem}
     .tier-title{font-family:var(--font-disp);font-size:.8rem;color:#fff;font-weight:700;letter-spacing:.08em;margin-bottom:.5rem}
-    .tier-price{font-family:var(--font-mono);font-size:.65rem;color:var(--amber-dim);margin-bottom:.75rem}
+    .tier-price{font-family:var(--font-mono);font-size:.62rem;color:var(--amber-dim);margin-bottom:.75rem;line-height:1.5}
     .tier-desc{font-size:.82rem;color:var(--text-dim);line-height:1.6}
 
-    /* Problem list */
-    .problems{display:flex;flex-direction:column;gap:.75rem;margin:1.5rem 0}
-    .problem-item{border:1px solid var(--border);background:var(--surface);padding:1rem 1.25rem;border-left:3px solid var(--amber-dim);display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
-    .problem-num{font-family:var(--font-disp);font-size:.7rem;color:var(--amber-dim);font-weight:700;white-space:nowrap;padding-top:.1rem}
-    .problem-content{}
-    .problem-title{font-family:var(--font-ui);font-size:.88rem;color:var(--text);font-weight:600;margin-bottom:.25rem}
-    .problem-desc{font-size:.8rem;color:var(--text-dim);line-height:1.55;margin:0}
+    .table-wrap{overflow-x:auto;margin:1.25rem 0;border:1px solid var(--border)}
+    table{width:100%;border-collapse:collapse;font-size:.82rem;background:var(--surface)}
+    th{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;color:var(--amber-dim);text-align:left;padding:.65rem .85rem;border-bottom:1px solid var(--border);background:var(--black);white-space:nowrap}
+    td{padding:.6rem .85rem;border-top:1px solid var(--border);color:var(--text-dim);vertical-align:top;line-height:1.55}
+    td:first-child{color:var(--text);font-family:var(--font-mono);font-size:.72rem;white-space:nowrap}
 
-    /* Repo cards */
+    .note{border:1px solid var(--border);border-left:3px solid var(--amber-dim);background:var(--surface);padding:1rem 1.25rem;margin:1.5rem 0}
+    .note-label{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.18em;color:var(--amber-dim);margin-bottom:.5rem}
+    .note p{font-size:.88rem;margin-bottom:.7rem}
+
+    .problems{display:flex;flex-direction:column;gap:.6rem;margin:1.5rem 0}
+    .problem-item{border:1px solid var(--border);background:var(--surface);padding:.8rem 1.1rem;border-left:3px solid var(--amber-dim);display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+    .problem-num{font-family:var(--font-disp);font-size:.7rem;color:var(--amber-dim);font-weight:700;white-space:nowrap;padding-top:.1rem}
+    .problem-title{font-size:.86rem;color:var(--text);font-weight:600;margin-bottom:.15rem}
+    .problem-desc{font-size:.78rem;color:var(--text-dim);line-height:1.55;margin:0}
+
     .repos{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
     .repo-card{border:1px solid var(--border);background:var(--surface);padding:1.25rem;transition:border-color .2s}
     .repo-card:hover{border-color:var(--green-dim)}
@@ -116,49 +117,24 @@
     .repo-link{font-family:var(--font-mono);font-size:.65rem;color:var(--green-dim);text-decoration:none;letter-spacing:.1em;border:1px solid var(--green-mute);padding:.3rem .7rem;display:inline-block;transition:.15s}
     .repo-link:hover{background:var(--green-mute);color:var(--green)}
 
-    /* Quote */
     blockquote{border-left:3px solid var(--amber-dim);margin:2rem 0;padding:.85rem 1.25rem;background:var(--surface);font-family:var(--font-serif);font-style:italic;color:var(--text-dim);font-size:.95rem;line-height:1.7}
 
-
-    /* ── TAB SYSTEM ──────────────────────────────── */
-    .tab-nav{display:flex;gap:0;border-bottom:none;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;background:#0a0e0a;z-index:50;margin:0;padding:0 0 0 0;border-top:1px solid var(--border)}
-    .tab-nav::-webkit-scrollbar{display:none}
-    .tab-btn{
-      font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;
-      color:#5a7a5a;padding:.85rem 1.4rem;
-      background:none;border:none;
-      border-bottom:3px solid transparent;
-      border-right:1px solid var(--border);
-      cursor:pointer;white-space:nowrap;
-      transition:.2s;text-transform:uppercase;
-      margin-bottom:0;
-    }
-    .tab-btn:hover{color:#c8e87a;background:rgba(200,232,122,.06);border-bottom-color:rgba(200,232,122,.3)}
-    .tab-btn.active{
-      color:#c8e87a;
-      background:#050f05;
-      border-bottom:3px solid #c8e87a;
-      font-weight:bold;
-    }
-    .tab-panel{display:none !important}
-    .tab-panel.active{display:block !important}
-
-    /* CTA block */
     .cta-block{border:1px solid var(--amber-dim);background:var(--surface);padding:2rem;text-align:center;margin-top:3rem;position:relative;overflow:hidden}
     .cta-block::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--amber-dim),var(--amber),var(--amber-dim));background-size:200%;animation:burn 3s linear infinite}
     .cta-title{font-family:var(--font-disp);font-size:clamp(.9rem,2.5vw,1.1rem);color:#fff;font-weight:900;letter-spacing:.08em;margin-bottom:.75rem}
-    .cta-desc{font-size:.88rem;color:var(--text-dim);margin-bottom:1.5rem;max-width:500px;margin-left:auto;margin-right:auto}
+    .cta-desc{font-size:.88rem;color:var(--text-dim);margin:0 auto 1.5rem;max-width:520px}
     .cta-links{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
 
-    /* Footer */
     footer{border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;font-family:var(--font-mono);font-size:.62rem;color:var(--text-muted)}
     footer a{color:var(--green-dim);text-decoration:none}
 
     @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
     @keyframes pulse-border{0%,100%{box-shadow:none}50%{box-shadow:0 0 8px rgba(0,255,65,.25)}}
     @keyframes burn{0%{background-position:0%}100%{background-position:200%}}
-    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
 
+    @media(max-width:800px){
+      .tiers{grid-template-columns:1fr 1fr}
+    }
     @media(max-width:700px){
       .stats{grid-template-columns:repeat(2,1fr)}
       .tiers{grid-template-columns:1fr}
@@ -172,8 +148,9 @@
 <nav>
   <a href="https://fluidfortune.com">FLUID FORTUNE</a>
   <a href="https://fluidfortune.com" class="back">← MAIN SITE</a>
+  <a href="the-clinician.html" class="back">THE CLINICIAN</a>
   <div class="nav-spacer"></div>
-  <span class="badge badge-live">● LIVE — NOW PUBLIC</span>
+  <span class="badge badge-live">● v1.2.1 "COURT JESTER"</span>
 </nav>
 
 <!-- HERO -->
@@ -183,24 +160,23 @@
   <div class="hero-inner">
     <div class="hero-kicker">FLUID FORTUNE — ORIGIN PROJECT</div>
     <h1>PISCES <span>MOON</span></h1>
-    <div class="hero-tagline">TWO DEVICES. ONE OS. DOWNTOWN LOS ANGELES. MAY 15, 2026.</div>
+    <div class="hero-tagline">SIX DEVICES. ONE CODEBASE. THE GHOST ENGINE NEVER STOPS.</div>
     <div class="hero-badges">
-      <span class="badge badge-ver">v1.2.0 "MULTI-DEVICE"</span>
-      <span class="badge badge-live">● 5 DEPLOYMENT TARGETS</span>
+      <span class="badge badge-ver">v1.2.1 "COURT JESTER"</span>
+      <span class="badge badge-live">● 6 FLEET DEVICES</span>
       <span class="badge badge-agpl">AGPL-3.0</span>
       <span class="badge badge-ver">$50 — $350 HARDWARE</span>
     </div>
     <div class="hero-cta">
       <a href="https://piscesdemo.fluidfortune.com" class="btn btn-primary" target="_blank" rel="noopener" style="background:var(--green);color:#0a1410">▶ TRY LIVE DEMO →</a>
       <a href="https://lety.fluidfortune.com" class="btn btn-primary" target="_blank" rel="noopener" style="background:var(--amber);color:#0a0807">⚡ OPEN LETY IDE</a>
+      <a href="the-clinician.html" class="btn btn-sec">THE CLINICIAN</a>
+      <a href="signals-atlas.html" class="btn btn-sec">SIGNALS ATLAS</a>
       <a href="https://github.com/FluidFortune/pisces-moon-os" class="btn btn-sec" target="_blank" rel="noopener">FIRMWARE REPO</a>
-      <a href="https://github.com/FluidFortune/pisces-moon-linux" class="btn btn-sec" target="_blank" rel="noopener">LINUX/ANDROID REPO</a>
-      <a href="https://github.com/FluidFortune/emulator" class="btn btn-sec" target="_blank" rel="noopener">EMULATOR REPO</a>
-      <a href="https://github.com/FluidFortune/pisces-bridge" class="btn btn-sec" target="_blank" rel="noopener">BRIDGE REPO</a>
       <a href="sovereignty.html" class="btn btn-sec">WHITE PAPER</a>
       <a href="engineering-record.html" class="btn btn-sec">ENGINEERING RECORD</a>
       <a href="mesh-state.html" class="btn btn-sec">MESH STATE</a>
-      <a href="#architecture" class="btn btn-ghost">LEARN MORE ↓</a>
+      <a href="#fleet" class="btn btn-ghost">THE FLEET ↓</a>
     </div>
   </div>
 </div>
@@ -208,253 +184,322 @@
 <div class="main">
 
   <!-- FIELD PHOTO -->
-  <div class="section" style="padding-top:0;border-top:none;margin-top:0">
-    <figure style="margin:0 0 0 0;background:var(--surface);border:1px solid var(--border);overflow:hidden">
-      <img src="IMG_0864.jpeg" alt="Two LilyGo devices running Pisces Moon OS simultaneously — T-Deck Plus and T-LoRa Pager — both wardriving in downtown Los Angeles, May 15, 2026" style="width:100%;display:block;max-height:480px;object-fit:cover;object-position:center">
+  <div class="section first">
+    <figure style="margin:0;background:var(--surface);border:1px solid var(--border);overflow:hidden">
+      <img src="IMG_0864.jpeg" alt="T-Deck Plus, T-LoRa Pager and Cardputer ADV running Pisces Moon OS side by side, May 2026" style="width:100%;display:block;max-height:480px;object-fit:cover;object-position:center">
       <figcaption style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;color:var(--text-muted);padding:.75rem 1rem;border-top:1px solid var(--border);background:var(--surface)">
-        ALL THREE TIER 1 DEVICES — T-DECK PLUS (WARDRIVE LIVE, 12 SATS, LAT 34.09506) + T-LORA PAGER (GALAGA, GHOST ENGINE ACTIVE) + CARDPUTER ADV (v1.2.0 SPLASH) — PISCES MOON OS v1.2.0 "MULTI-DEVICE" — MAY 2026
+        T-DECK PLUS (WARDRIVE LIVE, 12 SATS) + T-LORA PAGER (GHOST ENGINE ACTIVE) + CARDPUTER ADV — v1.2.0 "MULTI-DEVICE" FIELD PHOTO, MAY 2026
       </figcaption>
     </figure>
   </div>
 
-
-
-  <!-- THE PITCH -->
-  <div class="section" id="architecture">
+  <!-- WHAT IT IS -->
+  <div class="section" id="what">
     <div class="section-label">WHAT IT IS</div>
-    <h2 class="section-title">COMPUTING SOVEREIGNTY ON $50 HARDWARE</h2>
+    <h2 class="section-title">A REAL OPERATING SYSTEM FOR HARDWARE THAT WAS SOLD AS SINGLE-PURPOSE</h2>
 
-    <p>Before Pisces Moon OS, every piece of software ever written for the ESP32-S3 hardware class did one thing. A wardriving tool. A mesh radio platform. A game. When you turned on the device, it did its one function and nothing else.</p>
+    <p>The ESP32-S3 handhelds on the market ship with firmware that does one thing. A wardriving tool. A mesh radio node. A game. Pisces Moon OS asks the same $50 chip to behave like a pocket computer: preemptive multitasking, a launcher and a full app suite, persistent background collection, a runtime ELF loader, real-time SD logging, and several radios running at once. Then it asks six physically different devices to do it from one codebase.</p>
 
-    <p>Two inventions that did not exist before this project. <strong>The Ghost Engine</strong> — a persistent Core 0 process that wardrives, scans BLE, and logs GPS continuously, always, regardless of what the operator is doing on Core 1. You can play a game. Use the AI terminal. Browse files. The Ghost Engine never stops. <strong>The SPI Bus Treaty</strong> — the first named architectural standard for shared-bus arbitration on the ESP32-S3, the reason the Ghost Engine can run unconditionally. Without it, Core 0 and Core 1 destroy each other over the shared bus. With it, the device is always collecting and the operator is never interrupted. Building an OS complex enough to need both exposed ten engineering problems that had no documented solutions for this platform. Not because the solutions were obscure. Because no previous project was complex enough to trigger them. The SPI Bus Treaty is now a published architectural whitepaper — <a href="spi-bus-treaty.html" style="color:var(--amber-dim);font-family:var(--font-mono);font-size:.85em">spi-bus-treaty.html</a> — with a systematic audit of all 54 mutex take sites. The Ghost Engine invariant is enforced, documented, and proven across three hardware targets.</p>
+    <p>Two pieces of architecture make that possible. <strong>The Ghost Engine</strong> is a persistent background task that wardrives, scans BLE, listens for LoRa and logs GPS continuously, whatever the operator is doing in the foreground. <strong>The SPI Bus Treaty</strong> is the named arbitration protocol that lets the SD card, the LoRa radio and the display share a bus without destroying each other, and it is the reason the Ghost Engine can run unconditionally. The Treaty is published as a standalone whitepaper at <a href="spi-bus-treaty.html" class="inline">spi-bus-treaty.html</a>.</p>
 
-    <blockquote>"The forge didn't need VC funding to build the Saturn V. It just needed focus and the right raw materials."</blockquote>
+    <p>Everything is <strong>local-first</strong>. No telemetry, no cloud dependency for core functions. The network is a resource the operator can use, never a dependency the device needs. RF collection is <strong>passive only</strong>: the wardrive, probe, LoRa and BLE tools listen; they do not inject or interfere with networks the operator does not own.</p>
+
+    <blockquote>"A resource. Not a dependency."</blockquote>
 
     <div class="stats">
-      <div class="stat"><span class="stat-num">$50</span><span class="stat-label">HARDWARE COST</span></div>
-      <div class="stat"><span class="stat-num">49</span><span class="stat-label">T-DECK APPS</span></div>
-      <div class="stat"><span class="stat-num">10</span><span class="stat-label">NOVEL PROBLEMS SOLVED</span></div>
-      <div class="stat"><span class="stat-num">$144</span><span class="stat-label">TOTAL RECEIPT</span></div>
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">FLEET DEVICES</span></div>
+      <div class="stat"><span class="stat-num">1</span><span class="stat-label">CODEBASE</span></div>
+      <div class="stat"><span class="stat-num">11</span><span class="stat-label">ENGINEERING PROBLEMS</span></div>
+      <div class="stat"><span class="stat-num">79</span><span class="stat-label">HTML APPS (LINUX/ANDROID)</span></div>
     </div>
   </div>
 
-<!-- TARGETS -->
-<div class="main">
+  <!-- FLEET -->
+  <div class="section" id="fleet">
+    <div class="section-label">THE FLEET</div>
+    <h2 class="section-title">SIX DEVICES, ONE PLATFORM</h2>
 
-  <div class="main">
-  <!-- DEPLOYMENT TARGETS -->
-  <div class="section">
-    <div class="section-label">ARCHITECTURE</div>
-    <h2 class="section-title">ONE PLATFORM. MULTIPLE DEPLOYMENT TARGETS.</h2>
+    <p>One <code>platformio.ini</code>, no per-device forks. Device differences live behind <code>#ifdef DEVICE_*</code> guards and per-target source filters. Every UI reads the screen size at runtime, so the same drawing code renders on a 240×135 Cardputer, a 480×222 Pager, a 320×240 T-Deck, a 240×320 portrait kiosk and an 800×480 wall display. The design rule across the project: <strong>the S3 devices collect, the P4 collects and previews, the browser suite analyzes.</strong></p>
 
-    <p>As of May 15, 2026, Pisces Moon OS runs on two LilyGo devices simultaneously in the field. The same firmware. The same Ghost Engine. The same SPI Bus Treaty. Different hardware. One platform. The photo above was taken this morning — both devices wardriving in downtown Los Angeles, session 83.</p>
-
+    <h3 class="sub">KEYBOARD HANDHELDS — FIELD COLLECTORS</h3>
     <div class="tiers">
       <div class="tier-card">
-        <div class="tier-num">TARGET 1</div>
+        <div class="tier-num">DEVICE 1 · FLAGSHIP</div>
         <div class="tier-title">T-DECK PLUS</div>
-        <div class="tier-price">$50 — $350 — ORIGIN DEVICE</div>
-        <div class="tier-desc">The device that started it all. LilyGO T-Deck Plus — ESP32-S3, QWERTY keyboard, trackball, 320×240 touchscreen, LoRa SX1262, GPS, WiFi, BLE, MicroSD. Ghost Engine on Core 0, 49 apps, Ghost Partition with sub-millisecond metadata Nuke (operational inaccessibility), ELF module runtime. This is where the SPI Bus Treaty was invented. Ghost Ride The Whip (v1.2.0) added to TOOLS. Session 83 running as of May 15, 2026.</div>
+        <div class="tier-price">ESP32-S3 · 8 MB PSRAM · 16 MB FLASH</div>
+        <div class="tier-desc">LilyGO T-Deck Plus. 320×240 IPS touch, QWERTY plus trackball, SX1262 LoRa, WiFi, BLE, MicroSD, MAX98357A speaker amp and an ES7210 four-microphone codec on its own I2S bus. The origin device, where the SPI Bus Treaty was invented, and the one that runs the full app suite without restriction.</div>
       </div>
       <div class="tier-card">
-        <div class="tier-num">TARGET 2</div>
+        <div class="tier-num">DEVICE 2 · MESH</div>
         <div class="tier-title">T-LORA PAGER</div>
-        <div class="tier-price">LILYGO ESP32-S3 — CONFIRMED RUNNING</div>
-        <div class="tier-desc">Second confirmed LilyGo device running Pisces Moon OS as of May 15, 2026. Compact form factor, QWERTY keyboard, orange function keys. Same Ghost Engine, same SPI Bus Treaty, 52 apps. Ghost Ride The Whip (v1.2.0) included. Both devices wardriving simultaneously: 34.01964, -118.22242. Display optimization and mesh testing this weekend.</div>
+        <div class="tier-price">ESP32-S3 · 8 MB PSRAM · 16 MB FLASH</div>
+        <div class="tier-desc">LilyGO T-LoRa Pager. 480×222 landscape display on a standalone driver, keyboard plus rotary encoder, SX1262 LoRa, L76K GNSS, MicroSD. The mesh-focused device, with real GPS. Its port surfaced three of the eleven engineering problems.</div>
       </div>
       <div class="tier-card">
-        <div class="tier-num">TARGET 3</div>
-        <div class="tier-title">PISCES MOON LINUX</div>
-        <div class="tier-price">EXISTING HARDWARE — FREE</div>
-        <div class="tier-desc">Debian 13 + XFCE on obsolete x86/ARM hardware. 77 HTML applications across 11 categories. pm_bridge.py as the host intelligence daemon — WiGLE 1.4 compatible wardrive output, .pmsession field bundles, promiscuous mode 802.11 capture. Fujitsu Stylistic Q508 ($50–100) becomes a complete security analysis workstation.</div>
-      </div>
-      <div class="tier-card">
-        <div class="tier-num">TARGET 4</div>
-        <div class="tier-title">ANDROID APK</div>
-        <div class="tier-price">YOUR PHONE — FREE</div>
-        <div class="tier-desc">77-application HTML suite as a native Android APK. Wardrive runs as a background service — Android handles concurrent processes natively without requiring a treaty. Swipe out; the phone looks like a phone. Pairs with any Tier 1 device over Web Bluetooth or USB-OTG.</div>
-      </div>
-      <div class="tier-card">
-        <div class="tier-num">TARGET 5</div>
-        <div class="tier-title">LUCKFOX PICO 86 PANEL</div>
-        <div class="tier-price">$30 — $50 — EMBEDDED PANEL</div>
-        <div class="tier-desc">RV1106/Buildroot/LVGL. Fixed-installation deployments — kiosk, dashboard, headless intelligence node. The application layer adapts to the form factor. The sovereignty principle does not.</div>
-      </div>
-      <div class="tier-card">
-        <div class="tier-num">TARGET 6</div>
+        <div class="tier-num">DEVICE 3 · NO PSRAM</div>
         <div class="tier-title">CARDPUTER ADV</div>
-        <div class="tier-price">ESP32-S3 (NO PSRAM) — CAP LORA868 PENDING</div>
-        <div class="tier-desc">Compact ESP32-S3 with built-in keyboard — and <strong>no PSRAM</strong> (ESP32-S3FN8: 320 KB internal SRAM total). 47 apps registered. v1.2.0 architectural changes — lazy app-state allocation, WiFi mode-locking with hard teardown, PlatformIO PSRAM flag isolation — reclaimed 81 KB of static memory. Result: 125 KB free heap during active wardrive with 24 BLE + 14 WiFi + GPS lock at 27 satellites. <strong>Four concurrent radios on 320 KB total SRAM.</strong> Cap LoRa-1262 module validated May 20, 2026 — two-device mesh send/receive between T-Deck Plus and Cardputer ADV confirmed at the bench, concurrent with active wardrive on both. See the <a href="mesh-state.html" style="color:var(--amber-dim);font-family:var(--font-mono);font-size:.85em">mesh state document</a> for current Mesh Messenger capabilities.</div>
-      </div>
-      <div class="tier-card">
-        <div class="tier-num">TARGET 7</div>
-        <div class="tier-title">ESP32-P4 (ELECROW 7")</div>
-        <div class="tier-price">FIRST BOOT MAY 13, 2026</div>
-        <div class="tier-desc">Dual RISC-V HP cores at 360MHz. Ghost Engine on dedicated C6 silicon via SDIO — not a software trick, dedicated hardware. 1024×600 MIPI-DSI. Four-core convention: Ghost Engine (C6), OS Core (HP0), UI Core (HP1), Sentinel Core (LP). UART peripheral map as the P4 treaty. 57 apps registered. Two C6 variants: stock ESP-Hosted and experimental custom firmware for promiscuous mode. Roadmap to KodeDot P4/C6 hardware confirmed.</div>
+        <div class="tier-price">ESP32-S3FN8 · 320 KB SRAM · 8 MB FLASH</div>
+        <div class="tier-desc">M5Stack Cardputer ADV with the Cap LoRa-1262 (SX1262 plus GPS). 240×135 display, 56-key keyboard, <strong>no PSRAM at all</strong>. Lazy app-state allocation, WiFi mode-locking and PSRAM-flag isolation reclaimed 81 KB of static memory, leaving 125 KB free heap during active wardrive: four concurrent radios on 320 KB.</div>
       </div>
     </div>
 
-    <blockquote style="margin-top:2rem">The Ghost Engine never stops. The SPI Bus Treaty is why. Two devices. Downtown Los Angeles. Session 83. May 15, 2026.</blockquote>
+    <h3 class="sub">TOUCH KIOSKS — DESK AND WALL FIXTURES</h3>
+    <div class="tiers">
+      <div class="tier-card kiosk">
+        <div class="tier-num">DEVICE 4 · FIRST KIOSK</div>
+        <div class="tier-title">C28P</div>
+        <div class="tier-price">LCDWIKI 2.8" ESP32-S3R8 · 8 MB PSRAM</div>
+        <div class="tier-desc">240×320 portrait, capacitive touch only. ES8311 codec, MEMS microphone and amplifier give it full-duplex audio, so the Voice Terminal runs the whole pipeline: mic, speech-to-text, Gemini, text-to-speech, speaker. MicroSD over SDIO, which is why the storage HAL exists. WiFi and BLE.</div>
+      </div>
+      <div class="tier-card kiosk">
+        <div class="tier-num">DEVICE 5 · WALL DISPLAY</div>
+        <div class="tier-title">MAXINE</div>
+        <div class="tier-price">SUNTON ESP32-8048S050C · 5" 800×480</div>
+        <div class="tier-desc">Parallel-RGB panel with GT911 touch, run in portrait (480×800 logical). The 768 KB framebuffer lives in PSRAM and the kiosk UI geometry doubles via a single scale constant. WiFi, BLE, tone-only speaker, MicroSD over SPI.</div>
+      </div>
+      <div class="tier-card kiosk">
+        <div class="tier-num">DEVICE 6 · RISC-V</div>
+        <div class="tier-title">NM-CYD-C5</div>
+        <div class="tier-price">ESP32-C5 · 240 MHz RISC-V · WIFI 6</div>
+        <div class="tier-desc">The first RISC-V device in the fleet and <strong>the only 5 GHz radio</strong>: dual-band WiFi 6, BLE 5.3, 802.15.4, a 2.8" 240×320 resistive-touch panel. Single core, so it runs a cooperative loop rather than the dual-core Ghost Engine. Builds on the pioarduino platform fork.</div>
+      </div>
+    </div>
+
+    <h3 class="sub">ALSO IN THE TREE</h3>
+    <div class="tiers">
+      <div class="tier-card other">
+        <div class="tier-num">RADIO SUITE TARGETS</div>
+        <div class="tier-title">T-EMBED CC1101 · HYDRA 433</div>
+        <div class="tier-price">SOURCE + HOST CHECKS PASS · RF UNVERIFIED</div>
+        <div class="tier-desc">The LilyGO T-Embed CC1101 Plus and a Cardputer with the Hydra 433 front end each have a build environment for the Radio Suite, described below.</div>
+      </div>
+      <div class="tier-card other">
+        <div class="tier-num">PINNED, NOT BROUGHT UP</div>
+        <div class="tier-title">HELTEC V4</div>
+        <div class="tier-price">ESP32-S3R2 · SX1262 · L76K GNSS</div>
+        <div class="tier-desc">A 2.8" capacitive-touch LoRa board pinned as a target in v1.2.1. The code compiles for it; hardware bring-up is still pending.</div>
+      </div>
+      <div class="tier-card other">
+        <div class="tier-num">IN DEVELOPMENT</div>
+        <div class="tier-title">ESP32-P4 + C6</div>
+        <div class="tier-price">DUAL-MCU · SEPARATE REPOS · UNRELEASED</div>
+        <div class="tier-desc">An ESP32-P4 application processor (360 MHz dual RISC-V, 32 MB PSRAM) with an ESP32-C6 as its radio companion. First boot May 13, 2026. Three boards build from one tree: the LilyGO T-Display-P4 and the Elecrow CrowPanel 7" and 5". <strong>Confirmed on a T-Display-P4:</strong> the portrait touch UI, WiFi and BLE, the camera and the photo gallery. Audio, games, the radio scanners and the developer tools compile but have not been confirmed on hardware.</div>
+      </div>
+    </div>
+
+    <p>The wider platform also includes <strong>Pisces Moon Linux</strong> (79 single-file HTML apps for Linux, Android and the Luckfox Pico 86 Panel, plus the <code>pm_bridge.py</code> host daemon) and the browser tools <a href="https://piscesdemo.fluidfortune.com" class="inline">piscesdemo</a> and <a href="https://lety.fluidfortune.com" class="inline">Lety</a>. See the <a href="device-architecture.html" class="inline">device architecture reference</a> for pin maps and per-device notes.</p>
   </div>
 
+  <!-- WHAT'S NEW -->
+  <div class="section" id="new">
+    <div class="section-label">WHAT'S NEW</div>
+    <h2 class="section-title">v1.2.1 "COURT JESTER" AND WHAT HAS LANDED SINCE</h2>
 
+    <p><strong>v1.2.1 shipped May 27, 2026</strong> (C5 addendum June 9). It brought the kiosk class into the fleet and added a body of apps and infrastructure:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>AREA</th><th>WHAT LANDED</th></tr></thead>
+        <tbody>
+          <tr><td>Devices</td><td>C28P, Maxine and the C5 joined the fleet; Heltec V4 pinned.</td></tr>
+          <tr><td>New apps</td><td>Weather (Open-Meteo, no key), RSS reader with offline headline cache, multi-device Voice Terminal, E-Reader, Notes, Contacts, Calendar, Clock/Timer/Stopwatch, passive BLE Tracker Scanner (FindMy, Tile, SmartTag), C28P media and settings.</td></tr>
+          <tr><td>Games</td><td>Full arcade suite on every device, including a rebuilt 1983-style Mario Bros and a full Chess engine.</td></tr>
+          <tr><td>Infrastructure</td><td><code>pm_storage</code> HAL (hides the SdFat vs SD_MMC split), C28P audio state machine, kiosk WiFi setup, WiFi-share QR bridge for captive portals, <code>pm_text_input</code> on-screen keyboard.</td></tr>
+          <tr><td>Stability</td><td>Batched BLE writes (fixes task-watchdog failures in dense RF), Cardputer SD clock reduction, crash diagnostics written to SD.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Work since the release is unversioned, and the roadmap is deliberately not committed to release numbers:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ADDITION</th><th>WHAT IT DOES</th></tr></thead>
+        <tbody>
+          <tr><td>LoRa in WarDrive</td><td>Passive LoRa/Meshtastic reception folded into the wardrive task as a third time-sliced radio. Cleartext packet headers only, GPS-tagged, throttled per node, logged as <code>Type=LORA</code> rows in the same session CSV as WiFi and BLE. No payload decryption.</td></tr>
+          <tr><td>MAP</td><td>Offline moving map. Web-Mercator raster tiles from the SD card, graticule fallback, GPS breadcrumb trail, pan and zoom on every device.</td></tr>
+          <tr><td>FLIGHTS</td><td>Live aircraft overlay on the map from the free OpenSky Network API, polled every 12 seconds. WiFi required.</td></tr>
+          <tr><td>MESH MAP</td><td>Heard LoRa nodes plotted at the position where they were heard, colored by signal strength, with range rings for direct packets.</td></tr>
+          <tr><td>Radio Suite</td><td>See below.</td></tr>
+          <tr><td>Local AI</td><td>The TERMINAL app can answer from models running on your own computer through the Pisces AI Companion and Ollama, with no cloud key on the device. Gemini with an operator-supplied key remains an option. Keyboard handhelds first; kiosks next.</td></tr>
+          <tr><td>Pisces Link</td><td>A host bridge that streams Cardputer, T-Embed and C5 radios over USB into The Clinician's live tab.</td></tr>
+          <tr><td>LoRa presence beacon</td><td>While WarDrive runs, each device announces itself as a standard Meshtastic LongFast node, so Pisces devices and nearby Meshtastic nodes can see each other. Built and host-tested; not yet confirmed between two devices.</td></tr>
+          <tr><td>GPS quality and location guard</td><td>WarDrive now records how good its fix is and refuses positions it cannot stand behind. See <a href="#field" class="inline">the field record</a>, below.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-</div>
 
-<div
-</div>
-<!-- ENGINEERING -->
-<div class="main">
+  <!-- APPS -->
+  <div class="section" id="apps">
+    <div class="section-label">THE APP SUITE</div>
+    <h2 class="section-title">WHAT RUNS ON IT</h2>
 
-  <div class="main">
-  <!-- SIX PROBLEMS -->
-  <div class="section">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>CATEGORY</th><th>APPS</th></tr></thead>
+        <tbody>
+          <tr><td>COMMS</td><td>WiFi Connect, GPS, MAP, FLIGHTS, Mesh Messenger, LoRa Voice (Codec2 push-to-talk), Voice Terminal, SSH Client, WiFi Share QR.</td></tr>
+          <tr><td>CYBER</td><td>WarDrive (WiFi + BLE + LoRa), Mesh Map, RF Spectrum, Beacon Spotter, Wardrive Inspect, Packet Sniffer, Net Scanner, BLE GATT Explorer, passive WPA handshake capture, Probe Intel, Offline Packet Analysis, Hash Tool, Tracker Scanner, Anomaly Watch, and on the C5 a 5 GHz scan. The BLE, USB and WiFi Ducky tools are for systems you own or are authorized to test.</td></tr>
+          <tr><td>INTEL</td><td>Baseball Live, RSS Reader, Weather, Trails, E-Reader.</td></tr>
+          <tr><td>TOOLS</td><td>Notepad, Notes, Contacts, Calendar, Calculator, Clock, Etch, Filesystem Browser, WiFi File Manager, MicroPython REPL, Terminal, Bridge App, ELF Browser and RetroPack.</td></tr>
+          <tr><td>GAMES</td><td>Snake, Pac-Man, Galaga, Space Invaders, Asteroids, Frogger, Donkey Kong, Mario Bros, Pole Position, Tetris, Breakout, 2048, Minesweeper, Connect 4, Simon, Solitaire, Chess, DOOM, SimCity.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Not every app exists on every device. Kiosks and keyboard handhelds get the apps that fit their input and radios. The Cardputer drops DOOM and SimCity.</p>
+  </div>
+
+  <!-- MESH / RADIO SUITE -->
+  <div class="section" id="radio">
+    <div class="section-label">RADIO</div>
+    <h2 class="section-title">MESH, AND THE RADIO SUITE</h2>
+
+    <p><strong>Mesh Messenger</strong> runs on the T-Deck Plus, the T-LoRa Pager and the Cardputer ADV with the Cap LoRa-1262. Two-device send and receive between a T-Deck Plus and a Cardputer was confirmed at the bench on May 20, 2026, concurrent with wardrive logging on both. It uses the Meshtastic LongFast radio parameters and packet framing, so the two systems can hear each other at the radio layer. The honest boundary of what is and is not decoded is documented on the <a href="mesh-state.html" class="inline">Mesh State page</a>, which is the source of truth for mesh capability.</p>
+
+    <p>The <strong>Radio Suite</strong> is a first increment of sub-GHz and short-range radio tools aimed at the T-Embed CC1101 Plus, with a subset on a Cardputer fitted with a Hydra 433 module: a frequency analyzer, bounded OOK signal capture, a protocol inspector, saved-capture review, a packet inspector, nRF24 channel activity, an infrared remote, an NFC reader and diagnostics. It is receive and measure focused. The transmit tools are deliberately bounded and confirmation-gated.</p>
+
+    <div class="note">
+      <div class="note-label">▸ WHAT "IMPLEMENTED" MEANS HERE</div>
+      <p>Source and host-side checks exist and the T-Embed, Hydra 433 and baseline Cardputer firmware compile and link. On November 14, 2026 the owner booted the firmware on a T-Embed, saw 315 MHz analyzer activity and saved two captures, and the hardware self-test reported the CC1101, nRF24 and PN532 responding. <strong>Broader RF performance, physical infrared behavior and garage-opener activation have not been verified.</strong> This is a first increment, not Flipper Zero feature parity, and the project's own documentation says so.</p>
+    </div>
+  </div>
+
+  <!-- FIELD RECORD -->
+  <div class="section" id="field">
+    <div class="section-label">THE FIELD RECORD</div>
+    <h2 class="section-title">EIGHT MONTHS OF LOGS, AUDITED — AND WHAT THE FIRMWARE LEARNED</h2>
+
+    <p>In November 2026 every wardrive log the fleet had written since March was read as one dataset: 4.3 million observations from a T-Deck Plus and a Cardputer ADV. The audit is the <a href="signals-atlas.html" class="inline">Signals Atlas</a>. It found that the logs said nothing about the quality of their own GPS, and it found one twelve-minute stretch where a parked T-Deck reported itself 556 km away while still hearing the networks around it.</p>
+
+    <p>WarDrive was changed to answer each finding:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>CHANGE</th><th>WHAT IT DOES</th></tr></thead>
+        <tbody>
+          <tr><td>GPS quality log</td><td>Satellites used and in view per constellation, HDOP/PDOP/VDOP, per-satellite signal strength (C/N0), 2D or 3D, and antenna open or short. Shown on the live screen and written once a second to a <code>gnss_NNNN.csv</code> beside each session's WiGLE file.</td></tr>
+          <tr><td>Real accuracy</td><td>The AccuracyMeters column was a constant. It is now an estimate in metres from HDOP, widened for a 2D fix, few satellites or weak signal.</td></tr>
+          <tr><td>Location guard</td><td>No row is stamped with a stale fix, an estimated fix or an impossible coordinate. A jump of more than a kilometre at more than 120 m/s is held, and the WiFi scan is the second opinion: if the networks in range did not change, the device did not move.</td></tr>
+          <tr><td>One GPS feed</td><td>Every NMEA byte goes through one lock, which removes a Cardputer fault that wrote coordinates with their leading digits missing. On the T-Deck and Pager a reader task drains the GPS through long scans, so fixes stop going stale.</td></tr>
+          <tr><td>Honest labels</td><td>The security column names the protocol. Espressif detection uses all 376 registered address blocks instead of 35. Network names are written as heard.</td></tr>
+          <tr><td>Bluetooth ceiling</td><td>31 rows per scan becomes 128 on devices with PSRAM. The Cardputer keeps its limits of 24 WiFi networks and 64 Bluetooth rows, because it has no PSRAM to spend.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <div class="note-label">▸ BUILT, NOT FLASHED</div>
+      <p>As of November 19, 2026 this work compiles for the T-Deck Plus, T-LoRa Pager and Cardputer ADV and passes host tests, including a replay of the 556 km event that the guard holds for all 720 seconds. <strong>It has not been flashed to a device and is not in a release.</strong> The same parser and guard are ported to the P4, where they are checked on the host only.</p>
+      <p>One limit is known: if a session starts with a bad fix and the device has never saved a known place, it cannot tell which position is right. The GNSS log and Fix Audit catch that afterwards.</p>
+    </div>
+  </div>
+
+  <!-- CLINICIAN -->
+  <div class="section" id="clinician">
+    <div class="section-label">ANALYSIS</div>
+    <h2 class="section-title">THE CLINICIAN — THE ANALYSIS LAYER</h2>
+
+    <p>Collection tools stop at "here is the data." <strong>The Clinician</strong> is the companion workbench that turns wardrive sessions into analysis and deliverables: a single-file, browser-based tool with Data, Map, Statistics, Report, Studio, Intelligence and Charts panes, importers for WiGLE-format and Pisces Moon CSVs, and a Live tab fed by Pisces Link. Its newest app, <strong>Fix Audit</strong>, checks a session's GPS against the WiFi landmarks it heard and compares two recorders on the same trip. It is a separate AGPL project with its own page.</p>
+    <p><a href="the-clinician.html" class="btn btn-primary" style="color:#0a0807">MEET THE CLINICIAN →</a></p>
+  </div>
+
+  <!-- SECURITY -->
+  <div class="section" id="security">
+    <div class="section-label">THE GHOST PARTITION</div>
+    <h2 class="section-title">WHAT IT DOES, AND WHAT IT DOES NOT</h2>
+
+    <p>The Ghost Partition splits the SD card into a public partition and a hidden operational one, gated by a boot PIN, a decoy PIN that loads a harmless Student Mode, a nuke PIN, and an unlock-key second factor whose wrong answer silently falls back to Student Mode. In Student Mode only the public partition is mounted, so the separation is real at the filesystem level, not just hidden in the launcher.</p>
+
+    <div class="note">
+      <div class="note-label">▸ HONEST LIMITS</div>
+      <p><strong>The nuke is a logical wipe.</strong> It removes the Ghost Partition's index files and scans both partitions for wardrive session files, deleting them so the operating system can no longer see them. It does not overwrite sectors, and SD wear-leveling means physical NAND blocks can outlive a delete, so chip-off forensics can still recover data. For a threat model that needs guaranteed destruction, destroy the card.</p>
+      <p><strong>The PIN is compiled into the firmware image.</strong> It protects against someone with only on-device access. Anyone with USB access can read the flash back on a device without Secure Boot v2 and Flash Encryption. Stronger designs (an encrypted partition with key destruction, hardened production builds) are active research, not shipped features.</p>
+    </div>
+  </div>
+
+  <!-- PROBLEMS -->
+  <div class="section" id="engineering">
     <div class="section-label">THE ENGINEERING</div>
-    <h2 class="section-title">TEN NOVEL PROBLEMS — NONE IN THE LITERATURE BEFORE THIS PROJECT</h2>
+    <h2 class="section-title">ELEVEN PROBLEMS, SOLVED AS ONE INTEGRATED PLATFORM</h2>
 
-    <p>The first six problems did not exist in prior documentation because no previous ESP32-S3 project was complex enough to trigger them. Problems seven and eight emerged during the T-LoRa Pager port — hardware-variant GPIO collisions and SPI bus state corruption. Problem nine is the Ghost Engine silent failure mode on devices with deferred SD mount. Problem ten is the first hardware-enforced ELF sandbox on the ESP32-S3 for a general-purpose OS. All ten solutions are now the public reference standard for this hardware class. <a href="device-architecture.html" style="color:var(--amber-dim);font-family:var(--font-mono);font-size:.8em">DEVICE ARCHITECTURE REFERENCE →</a></p>
+    <p>Each problem has been handled somewhere by someone. The claim is about the integration: no prior published ESP32-S3 project documents solving all of these together under one multi-app OS, and the solutions constrain each other. Full write-ups are in the <a href="sovereignty.html#problems" class="inline">white paper</a>; the summary below maps them to the pattern each produced.</p>
 
     <div class="problems">
-      <div class="problem-item">
-        <div class="problem-num">01</div>
-        <div class="problem-content">
-          <div class="problem-title">The SPI Bus Conflict</div>
-          <p class="problem-desc">MicroSD and LoRa radio share the SPI bus. Simultaneous operation under sustained load causes non-deterministic Guru Meditation crashes. Solution: <strong>The SPI Bus Treaty</strong> — the first named architectural standard for shared-bus arbitration on the ESP32-S3. Not a bug fix. A protocol. A platform contract that every OS component and every third-party developer must follow. The first documented instance of this solution class on this hardware. It now belongs to the public technical literature.</p>
-        </div>
-      </div>
-      <div class="problem-item">
-        <div class="problem-num">02</div>
-        <div class="problem-content">
-          <div class="problem-title">Memory Exhaustion Under Simultaneous Workloads</div>
-          <p class="problem-desc">Running wardriving, AI client, BLE scanner, GPS, LoRa, and 60fps UI simultaneously exhausts 320KB internal SRAM. Crashes in different subsystems appeared as different bugs. Solution: PSRAM heap redirection via single compiler flag — first application in a general-purpose OS context.</p>
-        </div>
-      </div>
-      <div class="problem-item">
-        <div class="problem-num">03</div>
-        <div class="problem-content">
-          <div class="problem-title">Dual-Core Task Synchronization</div>
-          <p class="problem-desc">Core 0 (Ghost Engine) and Core 1 (UI) concurrent SD card access corrupts SdFat linked list data structures. Only manifests at high WiFi network density — invisible in lab, near-certain in downtown Los Angeles. Solution: FreeRTOS mutex + radio state flag. Zero crashes after implementation.</p>
-        </div>
-      </div>
-      <div class="problem-item">
-        <div class="problem-num">04</div>
-        <div class="problem-content">
-          <div class="problem-title">Dense RF Environment Instability</div>
-          <p class="problem-desc">150+ simultaneous BLE advertising devices cause callback stack overflow. GPS timeouts, display corruption, and random reboots were all the same root cause. Cannot be discovered in a lab. Solution: stack sizing, hard scan buffer limit, GPS drain loops — all three required simultaneously.</p>
-        </div>
-      </div>
-      <div class="problem-item">
-        <div class="problem-num">05</div>
-        <div class="problem-content">
-          <div class="problem-title">Security Architecture Under Hardware Timing Constraints</div>
-          <p class="problem-desc">AES encryption — the standard solution — holds the SPI bus long enough to crash the device. The security requirement and hardware constraint were irreconcilable within the original framing. Solution: reframe the requirement. Metadata deletion renders all Ghost Partition data operationally inaccessible in milliseconds, within Treaty budget. The underlying flash sectors retain data until overwritten — the Nuke provides time-pressure inaccessibility, not forensic destruction.</p>
-        </div>
-      </div>
-      <div class="problem-item">
-        <div class="problem-num">06</div>
-        <div class="problem-content">
-          <div class="problem-title">GPS Module Hardware Variation</div>
-          <p class="problem-desc">LilyGO manufactured two production batches with different GPS modules at different baud rates. Undocumented. Silent failure — no error output. Solution: baud rate auto-detection. First documented solution to this hardware variation problem.</p>
-        </div>
-      </div>
+      <div class="problem-item"><div class="problem-num">01</div><div><div class="problem-title">SD vs LoRa on one SPI bus</div><p class="problem-desc">Non-deterministic crashes under sustained load. Solution: the SPI Bus Treaty, a four-rule recursive-mutex protocol audited across 54 take sites in 12 files.</p></div></div>
+      <div class="problem-item"><div class="problem-num">02</div><div><div class="problem-title">Memory exhaustion under simultaneous workloads</div><p class="problem-desc">Many subsystems, many apparent bugs, one root cause. Solution: route large allocations to PSRAM.</p></div></div>
+      <div class="problem-item"><div class="problem-num">03</div><div><div class="problem-title">Dual-core SD corruption</div><p class="problem-desc">Concurrent writes from both cores corrupted SdFat structures. Solution: a mutex taken before either core starts, plus a radio-state flag.</p></div></div>
+      <div class="problem-item"><div class="problem-num">04</div><div><div class="problem-title">Dense-RF instability</div><p class="problem-desc">150+ BLE advertisers overflowed a callback stack and surfaced as GPS, display and reboot faults. Solution: stack sizing, a hard buffer limit and UART drain loops.</p></div></div>
+      <div class="problem-item"><div class="problem-num">05</div><div><div class="problem-title">Security under Treaty constraints</div><p class="problem-desc">Standard encryption holds the bus too long. The result is the logical-wipe design above, with its limits documented.</p></div></div>
+      <div class="problem-item"><div class="problem-num">06</div><div><div class="problem-title">Undocumented GPS module variation</div><p class="problem-desc">Two production batches, two baud rates, silent failure. Solution: baud-rate auto-detection.</p></div></div>
+      <div class="problem-item"><div class="problem-num">07–09</div><div><div class="problem-title">The T-LoRa Pager port</div><p class="problem-desc">A GPIO that is touch-reset on one board and SD chip-select on the other; SD init that fails after display and radio init; and a Ghost Engine that scanned but silently wrote nothing. Solutions: compile-time exclusion, deferred mount with a cold SPI restart, lazy session-file creation.</p></div></div>
+      <div class="problem-item"><div class="problem-num">10</div><div><div class="problem-title">ELF isolation on a non-MMU SoC</div><p class="problem-desc">A three-layer sandbox built on the ESP32-S3 permission system and an exception-handler hijack. Buggy-resistant, not adversarial-proof.</p></div></div>
+      <div class="problem-item"><div class="problem-num">11</div><div><div class="problem-title">Four concurrent radios with no PSRAM</div><p class="problem-desc">The Cardputer result: 97 KB free at task spawn became 219 KB, and 125 KB during active wardrive. The proof that the architecture generalizes down the whole memory tier.</p></div></div>
     </div>
   </div>
 
-
-  </div>
-</div>
-
-<div
-</div>
-<!-- SOURCE -->
-<div class="main">
-
-  <div class="main">
-  <!-- REPOSITORIES -->
-  <div class="section">
+  <!-- REPOS -->
+  <div class="section" id="source">
     <div class="section-label">SOURCE CODE</div>
     <h2 class="section-title">OPEN SOURCE — AGPL-3.0</h2>
 
-    <p>All technical claims are verifiable against the public codebase. Both repositories are licensed under AGPL-3.0. Commercial licensing available for enterprise deployments that cannot comply with copyleft requirements.</p>
+    <p>All technical claims are verifiable against the public code. Commercial licenses are available through Fluid Fortune for deployments that cannot comply with copyleft.</p>
 
     <div class="repos">
       <div class="repo-card">
         <div class="repo-name">PISCES MOON OS</div>
-        <div class="repo-sub">ESP32-S3 EMBEDDED FIRMWARE</div>
-        <div class="repo-desc">The core firmware for the LilyGO T-Deck Plus. Where the Ghost Engine and the SPI Bus Treaty live. 49 apps (T-Deck Plus), 52 apps (T-LoRa Pager), dual-core architecture, Ghost Partition, ELF module runtime. Also covers the M5Stack Cardputer port.</div>
+        <div class="repo-sub">ESP32-S3 / C5 FLEET FIRMWARE</div>
+        <div class="repo-desc">The firmware for all six fleet devices, the Ghost Engine, the SPI Bus Treaty, the map engine and the Radio Suite. One PlatformIO project.</div>
         <a href="https://github.com/FluidFortune/pisces-moon-os" class="repo-link" target="_blank" rel="noopener">github.com/FluidFortune/pisces-moon-os →</a>
       </div>
       <div class="repo-card">
         <div class="repo-name">PISCES MOON LINUX</div>
-        <div class="repo-sub">LINUX DISTRO + ANDROID APK + LUCKFOX PANEL</div>
-        <div class="repo-desc">76-application HTML suite. Debian 13 + XFCE distribution for obsolete x86/ARM hardware. Android APK wrapper. Luckfox Pico 86 Panel build. Same single-file HTML applications across all three targets — deploy with cp, update with git pull.</div>
+        <div class="repo-sub">79 HTML APPS · pm_bridge.py · ANDROID · LUCKFOX</div>
+        <div class="repo-desc">Single-file HTML apps for Linux, Android and the Luckfox Pico 86 Panel, plus the host bridge daemon with WiGLE 1.4 output.</div>
         <a href="https://github.com/FluidFortune/pisces-moon-linux" class="repo-link" target="_blank" rel="noopener">github.com/FluidFortune/pisces-moon-linux →</a>
       </div>
       <div class="repo-card">
-        <div class="repo-name">PISCES MOON EMULATOR</div>
-        <div class="repo-sub">BROWSER EMULATOR — T-DECK PLUS &amp; KODE DOT</div>
-        <div class="repo-desc">A browser-based emulator for the full Pisces Moon environment, targeting both T-Deck Plus and Kode Dot hardware. Try the OS without flashing a device. Live at piscesdemo.fluidfortune.com — three modes: pre-written demo, live AI with your free Gemini key, and hardware bridge mode for connected device data.</div>
-        <a href="https://github.com/FluidFortune/emulator" class="repo-link" target="_blank" rel="noopener">github.com/FluidFortune/emulator →</a>
+        <div class="repo-name">PISCES MOON P4 / C6</div>
+        <div class="repo-sub">DUAL-MCU · IN DEVELOPMENT</div>
+        <div class="repo-desc">The ESP32-P4 host and ESP32-C6 radio-companion firmware. ESP-IDF, component-based, three boards from one tree. Core UI, camera and gallery confirmed on the T-Display-P4; the rest is built and awaiting hardware confirmation.</div>
+        <a href="https://github.com/FluidFortune" class="repo-link" target="_blank" rel="noopener">github.com/FluidFortune →</a>
+      </div>
+      <div class="repo-card">
+        <div class="repo-name">THE CLINICIAN</div>
+        <div class="repo-sub">RF ANALYSIS WORKBENCH</div>
+        <div class="repo-desc">The companion analysis suite. A single-file workbench plus ten sibling tools, including Fix Audit, and the Pisces Link bridge. Its own page tells the story.</div>
+        <a href="the-clinician.html" class="repo-link">the-clinician.html →</a>
       </div>
       <div class="repo-card">
         <div class="repo-name">LETY — PISCES MOON IDE</div>
-        <div class="repo-sub">BROWSER IDE WITH CLOUD BUILD &amp; WEB SERIAL FLASH</div>
-        <div class="repo-desc">The complete developer environment for Pisces Moon, in your browser. Monaco editor with API autocomplete. Live preview emulator. 13 templates including Wardriver (full SPI Bus Treaty), Mesh Messenger, Bridge App extension, and D-pad App (compiles for both T-Deck Plus and Kode Dot). Cloud build via PlatformIO. Web Serial flash directly to your T-Deck — no toolchain install required. Live at lety.fluidfortune.com.</div>
+        <div class="repo-sub">BROWSER IDE · CLOUD BUILD · WEB SERIAL FLASH</div>
+        <div class="repo-desc">Write and flash Pisces Moon apps from the browser with no local toolchain. Live at lety.fluidfortune.com.</div>
         <a href="https://lety.fluidfortune.com" class="repo-link" target="_blank" rel="noopener">lety.fluidfortune.com →</a>
       </div>
       <div class="repo-card">
-        <div class="repo-name">PM_BRIDGE.PY</div>
-        <div class="repo-sub">HOST INTELLIGENCE DAEMON — 2,754 LINES, ZERO EXTRA DEPS</div>
-        <div class="repo-desc">The host-side bridge daemon that unifies T-Deck radio data, host OS WiFi/BLE (CoreWLAN, nmcli, netsh, termux), and the 77-app HTML suite into one WebSocket protocol. WiGLE 1.4 compatible wardrive CSV output. .pmsession portable session bundles. Promiscuous mode 802.11 frame capture. macOS, Linux, Windows, Android. Ships with pisces-moon-linux repo. Start with <code>python3 pm_bridge.py</code>.</div>
-        <a href="https://github.com/FluidFortune/pisces-moon-linux" class="repo-link" target="_blank" rel="noopener">github.com/FluidFortune/pisces-moon-linux →</a>
-      </div>
-      <div class="repo-card">
         <div class="repo-name">PISCES BRIDGE</div>
-        <div class="repo-sub">FIRMWARE — TURNS ANY ESP32 INTO A SENSOR</div>
-        <div class="repo-desc">Firmware that turns any ESP32 dev board into a Pisces Bridge sensor — streaming WiFi, BLE, LoRa, and GPS detections live over USB to any host. Bridges don't log; they stream. The host owns persistence. Generic ESP32/ESP32-S3 firmware ($5-15) and full T-Beam Supreme S3 firmware (~$60) with WiFi, BLE, LoRa, GPS, and OLED. JSON over USB Serial. Forward-compatible protocol. Multiple bridges, one host.</div>
+        <div class="repo-sub">TURN ANY ESP32 INTO A SENSOR</div>
+        <div class="repo-desc">Firmware that streams WiFi, BLE, LoRa and GPS detections over USB to any host. Bridges stream; the host owns persistence.</div>
         <a href="https://github.com/FluidFortune/pisces-bridge" class="repo-link" target="_blank" rel="noopener">github.com/FluidFortune/pisces-bridge →</a>
       </div>
     </div>
   </div>
 
   <!-- CTA -->
-
-  </div>
-</div>
-
-<div
-</div>
-<!-- DEVELOPER -->
-<div class="main">
-
-  <div class="main">
-    <div class="section">
-      <div class="section-label">DEVELOPER ECOSYSTEM</div>
-      <h2 class="section-title">BUILD PISCES MOON APPS — NO TOOLCHAIN REQUIRED</h2>
-      <p>Three tools for developers. Try the OS without hardware. Write apps without installing PlatformIO. Flash directly from Chrome. All in the browser.</p>
-    </div>
   <div class="cta-block">
-    <div class="cta-title">READ THE SOVEREIGNTY WHITE PAPER</div>
-    <p class="cta-desc">The full technical and philosophical documentation. Five industry assumptions being disproved. Eleven novel engineering problems documented. Two markets, one platform. All claims verifiable.</p>
+    <div class="cta-title">READ THE RECORD</div>
+    <p class="cta-desc">The white paper, the engineering record, the SPI Bus Treaty, the per-device architecture reference and the current state of mesh. All claims verifiable against the public codebase.</p>
     <div class="cta-links">
-      <a href="sovereignty.html" class="btn btn-primary">READ THE WHITE PAPER →</a>
-      <a href="engineering-record.html" class="btn btn-sec">ENGINEERING RECORD →</a>
-      <a href="mesh-state.html" class="btn btn-sec">MESH STATE →</a>
-      <a href="https://github.com/FluidFortune/pisces-moon-os" class="btn btn-sec" target="_blank" rel="noopener">VIEW SOURCE CODE</a>
+      <a href="sovereignty.html" class="btn btn-primary">WHITE PAPER →</a>
+      <a href="engineering-record.html" class="btn btn-sec">ENGINEERING RECORD</a>
+      <a href="spi-bus-treaty.html" class="btn btn-sec">SPI BUS TREATY</a>
+      <a href="device-architecture.html" class="btn btn-sec">DEVICE ARCHITECTURE</a>
+      <a href="mesh-state.html" class="btn btn-sec">MESH STATE</a>
+      <a href="signals-atlas.html" class="btn btn-sec">SIGNALS ATLAS</a>
       <a href="project.html" class="btn btn-ghost">THE FULL PROJECT</a>
     </div>
   </div>
 
-</div>
-
-    <div class="section">
-      <div class="section-label">DEVICE ARCHITECTURE</div>
-      <h2 class="section-title">MULTI-DEVICE REFERENCE</h2>
-      <p>T-Deck Plus vs T-LoRa Pager — display topology, input abstraction, power management, SPI Bus Treaty differences, boot sequence comparison, and ten common pitfalls when writing cross-device code.</p>
-      <div style="margin:1.5rem 0">
-        <a href="device-architecture.html" class="btn btn-primary" style="background:var(--amber-dim);color:#0a0807">OPEN DEVICE ARCHITECTURE →</a>
-      </div>
-    </div>
 </div>
 
 <footer>
@@ -465,16 +510,17 @@
     &nbsp;|&nbsp;
     <a href="engineering-record.html">ENGINEERING RECORD</a>
     &nbsp;|&nbsp;
+    <a href="the-clinician.html">THE CLINICIAN</a>
+    &nbsp;|&nbsp;
+    <a href="signals-atlas.html">SIGNALS ATLAS</a>
+    &nbsp;|&nbsp;
     <a href="mesh-state.html">MESH STATE</a>
     &nbsp;|&nbsp;
     <a href="https://github.com/FluidFortune">GITHUB</a>
     &nbsp;|&nbsp;
-    AGPL-3.0 — APRIL 2026
+    AGPL-3.0 — NOVEMBER 2026
   </p>
 </footer>
-
-
-
 
 </body>
 </html>

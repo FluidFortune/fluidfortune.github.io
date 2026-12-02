@@ -6,7 +6,7 @@
     <loc>https://fluidfortune.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-05-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://fluidfortune.com/spi-bus-treaty.html</loc>
@@ -24,7 +24,7 @@
     <loc>https://fluidfortune.com/pisces-moon.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-05-19</lastmod>
+    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://fluidfortune.com/sovereignty.html</loc>
@@ -36,7 +36,7 @@
     <loc>https://fluidfortune.com/engineering-record.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-05-19</lastmod>
+    <lastmod>2026-11-19</lastmod>
   </url>
 
   <!-- Projects -->
@@ -44,7 +44,7 @@
     <loc>https://fluidfortune.com/project.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-05-09</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://fluidfortune.com/lighthouse.html</loc>
@@ -135,4 +135,22 @@
     <lastmod>2026-05-09</lastmod>
   </url>
 
+  <url>
+    <loc>https://fluidfortune.com/the-clinician.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://fluidfortune.com/mesh-state.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-15</lastmod>
+  </url>
+  <url>
+    <loc>https://fluidfortune.com/signals-atlas.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-19</lastmod>
+  </url>
 </urlset>

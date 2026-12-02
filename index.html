@@ -63,9 +63,9 @@
     "name": "Pisces Moon OS",
     "applicationCategory": "OperatingSystem",
     "operatingSystem": "ESP32-S3, Linux, Android",
-    "description": "The first known documented implementation of persistent dual-core background tasking for field intelligence collection on the ESP32-S3 hardware class. Features the Ghost Engine (Core 0 continuous wardriving, BLE scanning, GPS logging) and the SPI Bus Treaty (first named architectural standard for shared-bus arbitration on ESP32-S3). 49-52 firmware apps per device. Three Tier 1 deployment targets validated in v1.2.0.",
+    "description": "The first known documented implementation of persistent dual-core background tasking for field intelligence collection on the ESP32-S3 hardware class. Features the Ghost Engine (Core 0 continuous wardriving, BLE scanning, GPS logging) and the SPI Bus Treaty (first named architectural standard for shared-bus arbitration on ESP32-S3). 49-52 firmware apps per device. Six fleet devices in v1.2.1 "Court Jester".",
     "url": "https://fluidfortune.com/pisces-moon.html",
-    "downloadUrl": "https://github.com/FluidFortune/pisces-moon-os/releases/tag/v1.2.0",
+    "downloadUrl": "https://github.com/FluidFortune/pisces-moon-os/releases/tag/v1.2.1",
     "version": "1.2.0",
     "releaseNotes": "https://fluidfortune.com/sovereignty.html",
     "author": {
@@ -141,6 +141,23 @@
     .side-project-desc{font-size:.8rem;color:#8b949e;line-height:1.55;margin-bottom:.75rem}
     .side-project-link{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:#00c032;text-decoration:none;letter-spacing:.1em;border:1px solid #1a3a1a;padding:.25rem .6rem;display:inline-block;transition:.15s}
     .side-project-link:hover{background:#1a3a1a;color:#00ff41}
+
+    /* Header nav (Nov 2026): eight primary links on one row. ABOUT, SIDE PROJECTS, WHITE PAPER and
+       ENG. RECORD stay in the [ MENU ] list and in the footer index. The menu takes over below 900px,
+       where one row no longer fits. */
+    .nav-links{gap:1.1rem;align-items:center}
+    .nav-links a{white-space:nowrap}
+    .nav-links .nav-more{display:none}
+    @media (max-width:900px){
+      .nav-toggle{display:block}
+      .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:flex-start;background:rgba(5,10,5,.97);border-bottom:1px solid var(--border);padding:1rem 1.5rem;gap:1rem;max-height:calc(100vh - var(--nav-h));overflow-y:auto}
+      .nav-links--open{display:flex}
+      .nav-links .nav-more{display:list-item}
+      .nav-links a{font-size:.9rem}
+    }
+    .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.1rem;margin:0 auto 1.5rem;max-width:640px}
+    .footer-links a{font-family:'Share Tech Mono',monospace;font-size:.62rem;letter-spacing:.12em;color:#8b949e;text-decoration:none;transition:color .15s}
+    .footer-links a:hover{color:#00ff41}
   </style>
 
 </head>
@@ -160,17 +177,18 @@
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">[ MENU ]</button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about">&gt; ABOUT</a></li>
+        <li class="nav-more"><a href="#about">&gt; ABOUT</a></li>
         <li><a href="#projects">&gt; PROJECTS</a></li>
+        <li><a href="#games-cat">&gt; GAME LABS</a></li>
         <li><a href="#media">&gt; MEDIA</a></li>
         <li><a href="#roast">&gt; ROAST</a></li>
-        <li><a href="#side-projects">&gt; SIDE PROJECTS</a></li>
-        <li><a href="#comms">&gt; COMMS</a></li>
+        <li class="nav-more"><a href="#side-projects">&gt; SIDE PROJECTS</a></li>
         <li><a href="https://blog.fluidfortune.com" target="_blank">&gt; BLOG</a></li>
         <li><a href="https://podcast.fluidfortune.com" target="_blank">&gt; PODCAST</a></li>
         <li><a href="project.html">&gt; THE PROJECT</a></li>
-        <li><a href="sovereignty.html">&gt; WHITE PAPER</a></li>
-        <li><a href="engineering-record.html">&gt; ENG. RECORD</a></li>
+        <li class="nav-more"><a href="sovereignty.html">&gt; WHITE PAPER</a></li>
+        <li class="nav-more"><a href="engineering-record.html">&gt; ENG. RECORD</a></li>
+        <li><a href="#comms">&gt; COMMS</a></li>
       </ul>
     </div>
   </nav>
@@ -249,6 +267,8 @@
           <div class="proj-toc-label">▸ PROJECT INDEX ◂</div>
           <ul class="proj-toc-list">
             <li><a href="#flagship-cat">▶ FLAGSHIP — PISCES MOON OS</a></li>
+            <li><a href="#analysis-cat">▶ FIELD ANALYSIS</a></li>
+            <li><a href="#games-cat">▶ GAME LABS — SETTLEMENT</a></li>
             <li><a href="#tools-cat">▶ TOOLS &amp; UTILITIES</a></li>
             <li><a href="#media-cat">▶ MEDIA &amp; CONTENT</a></li>
             <li><a href="#project-cat">▶ THE PROJECT</a></li>
@@ -264,10 +284,10 @@
           <article class="project-card project-card--wide project-card--featured" style="grid-column: 1 / -1;">
             <div class="project-header">
               <h3 class="project-name">PISCES MOON</h3>
-              <span class="project-badge project-badge--alpha">v1.2.0 "MULTI-DEVICE"</span>
+              <span class="project-badge project-badge--alpha">v1.2.1 "COURT JESTER"</span>
               <span class="project-badge project-badge--live" style="margin-left:.25rem">● NOW PUBLIC</span>
             </div>
-            <p class="project-desc">Two inventions that didn't exist before this project. <strong>The Ghost Engine</strong> — a persistent Core 0 process that wardrives, scans BLE, and logs GPS continuously, always, regardless of what the operator is doing. The device is always collecting. The operator never has to think about it. <strong>The SPI Bus Treaty</strong> — the first named architectural standard for shared-bus arbitration on the ESP32-S3, the reason the Ghost Engine never stops. One platform. Three Tier 1 devices validated in v1.2.0 — T-Deck Plus (49 apps), T-LoRa Pager (52 apps), and Cardputer ADV (47 apps) — spanning the entire memory tier of the ESP32-S3 chip class from 8 MB PSRAM down to <strong>320 KB internal SRAM with no PSRAM at all</strong>. Plus Tier 2 deployment to Pisces Moon Linux on obsolete x86/ARM (77 apps, Debian 13), Android APK, and the Luckfox Pico 86 Panel. Plus a complete browser-based developer ecosystem: <strong>Lety</strong> — the in-browser IDE with live preview, cloud build, and Web Serial flash to your T-Deck. <strong>Pisces Bridge</strong> — firmware that turns any $10 ESP32 dev board into a sensor that streams WiFi, BLE, LoRa, and GPS detections to any host. Ghost Partition security, local AI inference, LoRa mesh radio, GPS, and ELF module runtime — on hardware costing $45 to $350. Sovereign by design: fully functional offline, optionally networked as an edge node. <strong>Eleven engineering problems documented and solved</strong> — none of which had documented prior solutions on this hardware platform. As of May 2026, the operating system runs concurrent four-radio operation on hardware the industry treats as incapable of running an OS at all. The operator chooses.</p>
+            <p class="project-desc">Two inventions that didn't exist before this project. <strong>The Ghost Engine</strong> — a persistent Core 0 process that wardrives, scans BLE, and logs GPS continuously, always, regardless of what the operator is doing. The device is always collecting. The operator never has to think about it. <strong>The SPI Bus Treaty</strong> — the first named architectural standard for shared-bus arbitration on the ESP32-S3, the reason the Ghost Engine never stops. One platform. Six fleet devices in v1.2.1 — T-Deck Plus, T-LoRa Pager and Cardputer ADV keyboard handhelds, plus the C28P, Maxine and NM-CYD-C5 touch kiosks — spanning the entire memory tier of the ESP32-S3 chip class from 8 MB PSRAM down to <strong>320 KB internal SRAM with no PSRAM at all</strong>. Plus Tier 2 deployment to Pisces Moon Linux on obsolete x86/ARM (79 apps, Debian 13), Android APK, and the Luckfox Pico 86 Panel. Plus <strong><a href="the-clinician.html">The Clinician</a></strong> — a single-file browser workbench that analyzes wardrive data. Plus the <strong><a href="signals-atlas.html">Signals Atlas</a></strong> — eight months of the fleet's own logs, 4.3 million observations, audited end to end, and the firmware changed by what it found. Plus a complete browser-based developer ecosystem: <strong>Lety</strong> — the in-browser IDE with live preview, cloud build, and Web Serial flash to your T-Deck. <strong>Pisces Bridge</strong> — firmware that turns any $10 ESP32 dev board into a sensor that streams WiFi, BLE, LoRa, and GPS detections to any host. Ghost Partition security, local AI inference, LoRa mesh radio, GPS, and ELF module runtime — on hardware costing $45 to $350. Sovereign by design: fully functional offline, optionally networked as an edge node. <strong>Eleven engineering problems documented and solved</strong> — none of which had documented prior solutions on this hardware platform. As of May 2026, the operating system runs concurrent four-radio operation on hardware the industry treats as incapable of running an OS at all. The operator chooses.</p>
             <div class="project-links">
               <a href="pisces-moon.html" class="btn btn--primary">LEARN MORE →</a>
               <a href="https://piscesdemo.fluidfortune.com" class="btn" target="_blank" rel="noopener">▶ TRY LIVE DEMO</a>
@@ -279,8 +299,80 @@
             </div>
           </article>
 
+          <!-- ━━ FIELD ANALYSIS ━━ -->
+          <div class="proj-category-label" id="analysis-cat">▌ FIELD ANALYSIS</div>
+
+          <!-- THE CLINICIAN -->
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-name">THE CLINICIAN</h3>
+              <span class="project-badge project-badge--alpha">IN DEVELOPMENT</span>
+            </div>
+            <p class="project-desc">Collect in the field. Diagnose at the desk. A single-file browser workbench for wardrive data: map, statistics, charts, reports and a live tab fed over USB. Its newest app, <strong>Fix Audit</strong>, checks a session's GPS against the radios it heard. No server, no account, no upload.</p>
+            <div class="project-links">
+              <a href="the-clinician.html" class="btn btn--primary">LEARN MORE →</a>
+            </div>
+          </article>
+
+          <!-- SIGNALS ATLAS -->
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-name">SIGNALS ATLAS</h3>
+              <span class="project-badge project-badge--live">● NOVEMBER 2026</span>
+            </div>
+            <p class="project-desc">An audit of every Pisces Moon wardrive log from March to November 2026: 4.3 million observations from two recorders. It found what the logs could not say about their own GPS, and the firmware and The Clinician were changed to match.</p>
+            <div class="project-links">
+              <a href="signals-atlas.html" class="btn btn--primary">READ THE AUDIT →</a>
+            </div>
+          </article>
+
+          <!-- ━━ GAME LABS ━━ -->
+          <div class="proj-category-label" id="games-cat">▌ GAME LABS</div>
+
+          <!-- SETTLEMENT — FluidFortune Game Labs. Lives on its own site; this card is the way in. -->
+          <article class="project-card project-card--wide project-card--featured" id="settlement" style="grid-column: 1 / -1;">
+            <div class="project-header">
+              <h3 class="project-name">SETTLEMENT</h3>
+              <span class="project-badge project-badge--alpha">PRE-ALPHA</span>
+              <span class="project-badge project-badge--live" style="margin-left:.25rem">● IN DEVELOPMENT</span>
+            </div>
+            <p class="project-desc">Every city begins somewhere. <strong>Settlement</strong>, from <strong>FluidFortune Game Labs</strong>, begins with one family, one house and one creek in the spring of 1824, and lets the valley grow from there or fail to: homestead, settlement, village, town, region. People are simulated one at a time, each with their own hunger, health, skills and life history. Nothing is forbidden except the physically impossible. Build on the floodplain if you like. The creek will have its say. Seasons, floods, a farming year, livestock, land claims, shared water, and a second family to trade with and owe are already in the game. Built in Godot 4. Local-first, like everything else here.</p>
+            <p class="project-desc" style="font-size:.75rem;font-style:italic;color:var(--text-muted)">The site is a design journal and a build log of the real game: what was planned, what was built, what playing it caught that the tests missed, and every decision with its reason.</p>
+            <div class="project-links">
+              <a href="https://settlementproject.fluidfortune.com" class="btn btn--primary" target="_blank" rel="noopener">DESIGN JOURNAL →</a>
+              <a href="https://settlementproject.fluidfortune.com/buildlog.html" class="btn" target="_blank" rel="noopener">BUILD LOG</a>
+              <a href="https://settlementproject.fluidfortune.com/roadmap.html" class="btn" target="_blank" rel="noopener">ROADMAP</a>
+            </div>
+          </article>
+
           <!-- ━━ TOOLS & UTILITIES ━━ -->
           <div class="proj-category-label" id="tools-cat">▌ TOOLS &amp; UTILITIES</div>
+
+          <!-- SPADRA SMELTER -->
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-name">SPADRA SMELTER</h3>
+              <span class="project-badge project-badge--version">v1.2.1</span>
+            </div>
+            <p class="project-desc">RF intelligence analysis platform for wardriving datasets. Drop in a WiGLE-format CSV and get a full intelligence picture — interactive heatmap, anomaly detection, OUI vendor enrichment, persistent device tracking, and export-ready reports. No installation. No server. One HTML file.</p>
+            <div class="project-links">
+              <a href="https://github.com/FluidFortune/spadra_smelter" class="btn" target="_blank" rel="noopener">VIEW ON GITHUB</a>
+              <a href="https://spadra-smelter.fluidfortune.com" class="btn btn--primary" target="_blank" rel="noopener">LAUNCH TOOL</a>
+            </div>
+          </article>
+
+          <!-- LITTLE SOUL -->
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-name">LITTLE SOUL</h3>
+              <span class="project-badge project-badge--alpha">v0.1.0-alpha</span>
+            </div>
+            <p class="project-desc">A GitHub-native website builder that runs as a single HTML file. Six themes. Six layouts. Eight section types. Multi-page with auto-generated navigation. Build complete websites and publish directly to GitHub Pages — no server, no database, no subscription, no bloat.</p>
+            <div class="project-links">
+              <a href="https://github.com/FluidFortune/little-soul" class="btn" target="_blank" rel="noopener">VIEW ON GITHUB</a>
+              <a href="https://little-soul.fluidfortune.com" class="btn btn--primary" target="_blank" rel="noopener">OPEN BUILDER</a>
+            </div>
+          </article>
 
           <!-- THE PHANTOM -->
           <article class="project-card">
@@ -291,19 +383,6 @@
             <p class="project-desc">A local AI assistant that runs entirely on your own hardware. No API keys. No data leaving your machine. You talk to it through a web browser, but the intelligence lives in your RAM. Customizable to your needs and buildable to your preferred platform. It's a coder. It's a marketing materials maker. It's a mind mapping assistant. It just needs to be trained. Don't bend to the will of AI. Make AI bend to the will of you.</p>
             <div class="project-links">
               <a href="https://github.com/FluidFortune/The-Phantom" class="btn" target="_blank" rel="noopener">VIEW ON GITHUB</a>
-            </div>
-          </article>
-
-          <!-- SPADRA SMELTER -->
-          <article class="project-card">
-            <div class="project-header">
-              <h3 class="project-name">SPADRA SMELTER</h3>
-              <span class="project-badge project-badge--version">v1.2.0</span>
-            </div>
-            <p class="project-desc">RF intelligence analysis platform for wardriving datasets. Drop in a WiGLE-format CSV and get a full intelligence picture — interactive heatmap, anomaly detection, OUI vendor enrichment, persistent device tracking, and export-ready reports. No installation. No server. One HTML file.</p>
-            <div class="project-links">
-              <a href="https://github.com/FluidFortune/spadra_smelter" class="btn" target="_blank" rel="noopener">VIEW ON GITHUB</a>
-              <a href="https://spadra-smelter.fluidfortune.com" class="btn btn--primary" target="_blank" rel="noopener">LAUNCH TOOL</a>
             </div>
           </article>
 
@@ -329,19 +408,6 @@
             <p class="project-desc" style="font-size:.75rem;font-style:italic;color:var(--text-muted)">A standard API call returns "Hello! How can I help you today?" The Lighthouse returns a continuation of an existing relationship.</p>
             <div class="project-links">
               <a href="https://github.com/FluidFortune/the-lighthouse" class="btn" target="_blank" rel="noopener">VIEW ON GITHUB</a>
-            </div>
-          </article>
-
-          <!-- LITTLE SOUL -->
-          <article class="project-card">
-            <div class="project-header">
-              <h3 class="project-name">LITTLE SOUL</h3>
-              <span class="project-badge project-badge--alpha">v0.1.0-alpha</span>
-            </div>
-            <p class="project-desc">A GitHub-native website builder that runs as a single HTML file. Six themes. Six layouts. Eight section types. Multi-page with auto-generated navigation. Build complete websites and publish directly to GitHub Pages — no server, no database, no subscription, no bloat.</p>
-            <div class="project-links">
-              <a href="https://github.com/FluidFortune/little-soul" class="btn" target="_blank" rel="noopener">VIEW ON GITHUB</a>
-              <a href="https://little-soul.fluidfortune.com" class="btn btn--primary" target="_blank" rel="noopener">OPEN BUILDER</a>
             </div>
           </article>
 
@@ -406,54 +472,6 @@
               <a href="project.html" class="btn btn--primary">READ THE DOCUMENT →</a>
             </div>
           </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════ SIDE PROJECTS -->
-    <section class="section section--dark" id="side-projects">
-      <div class="section-inner">
-        <h2 class="section-title">[ THE SIDE PROJECTS ]</h2>
-        <div class="section-body">
-          <p>Standalone experiments, tools, and experiences that live outside the main forge. Different audiences, different purposes — same philosophy.</p>
-        </div>
-        <div class="side-projects-grid">
-
-          <div class="side-project-card">
-            <div class="side-project-name">VIBE CALC</div>
-            <div class="side-project-url">vibecalc.fluidfortune.com</div>
-            <div class="side-project-desc">A calculator that answers in vibes instead of numbers. The first app shipped on the Pisces Moon Linux platform. Zero practical value. Infinite personality.</div>
-            <a href="https://vibecalc.fluidfortune.com" class="side-project-link" target="_blank" rel="noopener">LAUNCH →</a>
-          </div>
-
-          <div class="side-project-card">
-            <div class="side-project-name">THE DENIRO ZONE</div>
-            <div class="side-project-url">the-deniro-zone.fluidfortune.com</div>
-            <div class="side-project-desc">A dedicated corner of the internet for a very specific obsession. You either get it or you don't. Robert De Niro would probably not get it.</div>
-            <a href="https://the-deniro-zone.fluidfortune.com" class="side-project-link" target="_blank" rel="noopener">ENTER →</a>
-          </div>
-
-          <div class="side-project-card">
-            <div class="side-project-name">AMARA</div>
-            <div class="side-project-url">amara.fluidfortune.com</div>
-            <div class="side-project-desc">A standalone experience. Details forthcoming.</div>
-            <a href="https://amara.fluidfortune.com" class="side-project-link" target="_blank" rel="noopener">VISIT →</a>
-          </div>
-
-          <div class="side-project-card">
-            <div class="side-project-name">PORTLAND</div>
-            <div class="side-project-url">portland.fluidfortune.com</div>
-            <div class="side-project-desc">A standalone experience. Details forthcoming.</div>
-            <a href="https://portland.fluidfortune.com" class="side-project-link" target="_blank" rel="noopener">VISIT →</a>
-          </div>
-
-          <div class="side-project-card">
-            <div class="side-project-name">TRUE CRIME</div>
-            <div class="side-project-url">truecrime.fluidfortune.com</div>
-            <div class="side-project-desc">A standalone experience. Details forthcoming.</div>
-            <a href="https://truecrime.fluidfortune.com" class="side-project-link" target="_blank" rel="noopener">VISIT →</a>
-          </div>
 
         </div>
       </div>
@@ -587,6 +605,54 @@
       </div>
     </section>
 
+    <!-- ═══════════════════════════════════════ SIDE PROJECTS -->
+    <section class="section section--dark" id="side-projects">
+      <div class="section-inner">
+        <h2 class="section-title">[ THE SIDE PROJECTS ]</h2>
+        <div class="section-body">
+          <p>Standalone experiments, tools, and experiences that live outside the main forge. Different audiences, different purposes — same philosophy.</p>
+        </div>
+        <div class="side-projects-grid">
+
+          <div class="side-project-card">
+            <div class="side-project-name">VIBE CALC</div>
+            <div class="side-project-url">vibecalc.fluidfortune.com</div>
+            <div class="side-project-desc">A calculator that answers in vibes instead of numbers. The first app shipped on the Pisces Moon Linux platform. Zero practical value. Infinite personality.</div>
+            <a href="https://vibecalc.fluidfortune.com" class="side-project-link" target="_blank" rel="noopener">LAUNCH →</a>
+          </div>
+
+          <div class="side-project-card">
+            <div class="side-project-name">THE DENIRO ZONE</div>
+            <div class="side-project-url">the-deniro-zone.fluidfortune.com</div>
+            <div class="side-project-desc">A dedicated corner of the internet for a very specific obsession. You either get it or you don't. Robert De Niro would probably not get it.</div>
+            <a href="https://the-deniro-zone.fluidfortune.com" class="side-project-link" target="_blank" rel="noopener">ENTER →</a>
+          </div>
+
+          <div class="side-project-card">
+            <div class="side-project-name">AMARA</div>
+            <div class="side-project-url">amara.fluidfortune.com</div>
+            <div class="side-project-desc">A standalone experience. Details forthcoming.</div>
+            <a href="https://amara.fluidfortune.com" class="side-project-link" target="_blank" rel="noopener">VISIT →</a>
+          </div>
+
+          <div class="side-project-card">
+            <div class="side-project-name">PORTLAND</div>
+            <div class="side-project-url">portland.fluidfortune.com</div>
+            <div class="side-project-desc">A standalone experience. Details forthcoming.</div>
+            <a href="https://portland.fluidfortune.com" class="side-project-link" target="_blank" rel="noopener">VISIT →</a>
+          </div>
+
+          <div class="side-project-card">
+            <div class="side-project-name">TRUE CRIME</div>
+            <div class="side-project-url">truecrime.fluidfortune.com</div>
+            <div class="side-project-desc">A standalone experience. Details forthcoming.</div>
+            <a href="https://truecrime.fluidfortune.com" class="side-project-link" target="_blank" rel="noopener">VISIT →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
     <!-- ═══════════════════════════════════════ COMMS -->
     <section class="section section--dark" id="comms">
       <div class="section-inner">
@@ -645,6 +711,21 @@
 
         <p class="counter-fine-print">* your paradigm has been logged. resistance is a subscription tier.</p>
       </div>
+
+      <nav class="footer-links" aria-label="Site index">
+        <a href="#about">ABOUT</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#games-cat">GAME LABS</a>
+        <a href="#media">MEDIA</a>
+        <a href="#roast">ROAST</a>
+        <a href="#side-projects">SIDE PROJECTS</a>
+        <a href="https://blog.fluidfortune.com" target="_blank" rel="noopener">BLOG</a>
+        <a href="https://podcast.fluidfortune.com" target="_blank" rel="noopener">PODCAST</a>
+        <a href="project.html">THE PROJECT</a>
+        <a href="sovereignty.html">WHITE PAPER</a>
+        <a href="engineering-record.html">ENG. RECORD</a>
+        <a href="#comms">COMMS</a>
+      </nav>
 
       <p class="footer-creed">Fluid Fortune's core belief is that the human spirit is limited only by the imagination.</p>
       <p class="footer-copy">© <span id="year"></span> FLUID FORTUNE &nbsp;|&nbsp; LOCAL INTELLIGENCE</p>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signals Atlas | Eight Months of Wardrive Logs, Audited</title>
+  <meta name="description" content="The Signals Atlas is an audit of every Pisces Moon wardrive log from March to November 2026: 4.3 million observations from two recorders. It found what the logs could not say about their own GPS, and the firmware and The Clinician were changed to match.">
+  <link rel="canonical" href="https://fluidfortune.com/signals-atlas.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fluidfortune.com/signals-atlas.html">
+  <meta property="og:title" content="Signals Atlas | Eight Months of Wardrive Logs, Audited">
+  <meta property="og:description" content="4.3 million observations, two recorders, one audit. What the Pisces Moon field record got wrong about itself, and what changed because of it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&display=swap">
+  <style>
+    :root{--black:#050a05;--deep:#0d1117;--surface:#161b22;--border:#30363d;--green:#00ff41;--green-dim:#00c032;--green-mute:#1a3a1a;--amber:#ffb700;--amber-dim:#cc9200;--blue:#58a6ff;--text:#e6edf3;--text-dim:#8b949e;--text-muted:#484f58;--mono:'Share Tech Mono',monospace;--ui:'Inter',sans-serif;--disp:'Orbitron',monospace;--w:860px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--deep);color:var(--text);font-family:var(--ui);line-height:1.7}
+    body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(to bottom,transparent,transparent 2px,rgba(0,0,0,.1) 2px,rgba(0,0,0,.1) 4px);pointer-events:none;z-index:9999}
+    nav{background:var(--black);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+    nav a{font-family:var(--disp);font-size:.75rem;color:var(--green);text-decoration:none;letter-spacing:.12em}
+    nav a.b{font-family:var(--mono);font-size:.68rem;color:var(--text-dim)}
+    nav a:hover{color:#fff}
+    .hero{text-align:center;padding:5rem 1.5rem 3.5rem;max-width:var(--w);margin:0 auto}
+    .kick{font-family:var(--mono);font-size:.6rem;letter-spacing:.25em;color:var(--amber-dim);margin-bottom:1rem}
+    h1{font-family:var(--disp);font-size:clamp(2rem,7vw,3.6rem);color:#fff;font-weight:900;letter-spacing:.06em;line-height:1.1;margin-bottom:.6rem}
+    h1 span{color:var(--green);text-shadow:0 0 30px rgba(0,255,65,.35)}
+    .tag{font-family:var(--mono);font-size:.8rem;color:var(--text-dim);letter-spacing:.15em;margin-bottom:2rem}
+    .badges{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+    .badge{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;padding:.25rem .75rem;border:1px solid var(--amber-dim);color:var(--amber-dim)}
+    .btn{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;padding:.55rem 1.25rem;text-decoration:none;border:1px solid var(--green-mute);color:var(--green-dim);background:rgba(0,192,50,.05);margin:.25rem}
+    .btn:hover{background:var(--green-mute);color:var(--green)}
+    .btn.p{background:var(--amber-dim);color:var(--black);border-color:var(--amber)}
+    .main{max-width:var(--w);margin:0 auto;padding:0 1.5rem 4rem}
+    .section{border-top:1px solid var(--border);margin-top:3rem;padding-top:3rem}
+    .label{font-family:var(--mono);font-size:.55rem;letter-spacing:.2em;color:var(--text-muted);margin-bottom:.5rem}
+    h2{font-family:var(--disp);font-size:clamp(.95rem,2.5vw,1.2rem);color:var(--amber);letter-spacing:.08em;margin-bottom:1.25rem;line-height:1.3}
+    p{margin-bottom:1.1rem;color:var(--text-dim)}
+    strong{color:var(--text)}
+    code{font-family:var(--mono);font-size:.85em;color:var(--green-dim)}
+    a.i{color:var(--amber-dim);font-family:var(--mono);font-size:.85em}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.25rem 0}
+    .card{border:1px solid var(--border);background:var(--surface);padding:1.1rem 1.25rem;border-top:3px solid var(--green-mute)}
+    .card h3{font-family:var(--disp);font-size:.78rem;color:#fff;letter-spacing:.08em;margin-bottom:.4rem}
+    .card p{font-size:.84rem;margin:0}
+    .wrap{overflow-x:auto;border:1px solid var(--border);margin:1.25rem 0}
+    table{width:100%;border-collapse:collapse;font-size:.82rem;background:var(--surface)}
+    th{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--amber-dim);text-align:left;padding:.6rem .85rem;background:var(--black)}
+    td{padding:.55rem .85rem;border-top:1px solid var(--border);color:var(--text-dim);vertical-align:top}
+    td:first-child{font-family:var(--mono);font-size:.72rem;color:var(--text);white-space:nowrap}
+    .note{border:1px solid var(--border);border-left:3px solid var(--amber-dim);background:var(--surface);padding:1rem 1.25rem;margin:1.5rem 0}
+    .note .nl{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;color:var(--amber-dim);margin-bottom:.5rem}
+    .note p{font-size:.88rem}
+    footer{border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;font-family:var(--mono);font-size:.62rem;color:var(--text-muted)}
+    footer a{color:var(--green-dim);text-decoration:none}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}}
+      .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin:1.5rem 0;border:1px solid var(--border)}
+    .stat{background:var(--surface);padding:1.1rem .75rem;text-align:center}
+    .stat b{font-family:var(--disp);font-size:clamp(1rem,2.6vw,1.5rem);color:var(--amber);font-weight:900;display:block;margin-bottom:.25rem;letter-spacing:.03em}
+    .stat span{font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;color:var(--text-muted)}
+    td.n{font-family:var(--mono);font-size:.75rem;color:var(--text);white-space:nowrap;text-align:right}
+    th.n{text-align:right}
+    .st{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;padding:.1rem .4rem;border:1px solid var(--border);color:var(--text-dim);white-space:nowrap}
+    .st.b{border-color:var(--amber-dim);color:var(--amber-dim)}
+    .st.h{border-color:#1a3a6a;color:var(--blue)}
+    ul.l{margin:0 0 1.1rem 1.2rem;color:var(--text-dim)}
+    ul.l li{margin-bottom:.45rem}
+    @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="https://fluidfortune.com">FLUID FORTUNE</a>
+  <a class="b" href="pisces-moon.html">&larr; PISCES MOON OS</a>
+  <a class="b" href="the-clinician.html">THE CLINICIAN</a>
+</nav>
+
+<div class="hero">
+  <div class="kick">FLUID FORTUNE &mdash; FIELD RECORD</div>
+  <h1>SIGNALS <span>ATLAS</span></h1>
+  <div class="tag">EIGHT MONTHS OF LOGS. ONE AUDIT. THE FIRMWARE CHANGED.</div>
+  <div class="badges"><span class="badge">MAR 28 &ndash; NOV 15, 2026</span><span class="badge">T-DECK PLUS + CARDPUTER ADV</span><span class="badge">PUBLIC SUMMARY</span></div>
+  <a class="btn p" href="#findings">WHAT IT FOUND &darr;</a>
+  <a class="btn" href="#changed">WHAT CHANGED</a>
+</div>
+
+<div class="main">
+
+  <div class="section" style="margin-top:0;border-top:none;padding-top:0">
+    <div class="label">WHAT IT IS</div>
+    <h2>THE FLEET'S OWN DATA, READ END TO END</h2>
+    <p>Pisces Moon devices have been logging what they hear since March 2026: Wi-Fi networks, Bluetooth advertisers and LoRa nodes, each row stamped with a GPS position. The Signals Atlas is the first time the whole record was read as one dataset instead of one session at a time. Every file from two recorders was parsed, repaired where it could be, and checked against itself.</p>
+    <div class="stats">
+      <div class="stat"><b>4,348,618</b><span>OBSERVATIONS</span></div>
+      <div class="stat"><b>113</b><span>SESSIONS WITH DATA</span></div>
+      <div class="stat"><b>346,030</b><span>WI-FI NETWORKS</span></div>
+      <div class="stat"><b>532,685</b><span>BLUETOOTH ADDRESSES</span></div>
+    </div>
+    <p>83 sessions came from a T-Deck Plus and 30 from a Cardputer ADV, on 60 days of logging. 41 of those days were drives, about 5,900 km in greater Los Angeles and the Portland area. The rest were the recorder sitting still. 92 LoRa nodes were heard along the way.</p>
+    <p>The audit was not run to admire the totals. It was run to find out how far the record could be trusted, and the answer changed the firmware.</p>
+  </div>
+
+  <div class="section">
+    <div class="label">SCOPE</div>
+    <h2>WHAT THIS PAGE LEAVES OUT</h2>
+    <p>The working Atlas is a private document. It maps where the recorder lives, parks and works, and that is not for publication. This page is the summary that can be public:</p>
+    <ul class="l">
+      <li>Counts and rates only. No device addresses, no per-device tracks, no names taken from network names.</li>
+      <li>No maps below the level of a metro area.</li>
+      <li>Collection was passive. The recorders listened and logged; nothing was joined, probed for credentials or interfered with.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="label">METHOD</div>
+    <h2>USING THE RADIOS TO CHECK THE GPS</h2>
+    <p>A wardrive log has two independent ideas of where it is. One is the GPS position on each row. The other is the set of fixed access points in range, because a router bolted to a building does not move. Once an access point has been heard from enough places, it becomes a landmark, and any later row that hears it far from where it belongs is suspect.</p>
+    <p>Run over the whole record, that cross-check gives the log's real accuracy without any outside reference:</p>
+    <div class="wrap"><table>
+      <thead><tr><th>GPS AGAINST THE LANDMARKS IT HEARD</th><th class="n">DISTANCE</th></tr></thead>
+      <tbody>
+        <tr><td>Median</td><td class="n">14 m</td></tr>
+        <tr><td>90th percentile</td><td class="n">94 m</td></tr>
+        <tr><td>99th percentile</td><td class="n">315 m</td></tr>
+        <tr><td>Minutes flagged as wrong</td><td class="n">67 of 11,525 checkable</td></tr>
+      </tbody>
+    </table></div>
+    <p>Before any of that, the files had to be made readable. 4,364,149 lines went in. 15,514 were dropped as unrecoverable, almost all of them Bluetooth rows whose address had been corrupted on the way to the card. About 101,000 more were kept with their address marked unknown.</p>
+  </div>
+
+  <div class="section" id="findings">
+    <div class="label">FINDINGS</div>
+    <h2>WHAT THE RECORD COULD NOT SAY ABOUT ITSELF</h2>
+    <p>Every item below is a defect in how the devices logged, found by reading their own output.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>FINDING</th><th>DETAIL</th></tr></thead>
+      <tbody>
+        <tr><td>No GPS quality</td><td style="white-space:normal">No satellite counts, dilution of precision or signal levels in any file. The accuracy column held two constants, 5 for Wi-Fi rows and 10 for Bluetooth. When a fix went wrong, nothing in the log could say why.</td></tr>
+        <tr><td>Stale positions</td><td style="white-space:normal">After losing lock, the T-Deck kept stamping rows with its last position. In a log that looks like a perfectly steady receiver.</td></tr>
+        <tr><td>Torn coordinates</td><td style="white-space:normal">On two days the Cardputer wrote latitudes with their leading digits missing, a second at a time: 34.x became 0.x. One task was updating the GPS parser while another read it.</td></tr>
+        <tr><td>Bluetooth ceiling</td><td style="white-space:normal">At most 31 Bluetooth rows were kept per scan. 10.6% of T-Deck scans hit that ceiling, so every Bluetooth total in the record is a floor.</td></tr>
+        <tr><td>Wrong chip tag</td><td style="white-space:normal">The firmware tagged Espressif radios from a list of 35 address blocks. The registry has 376. It caught 204 of the 4,484 Espressif radios in the record, tagged 116 devices that were not Espressif, and rewrote the network name to do it.</td></tr>
+        <tr><td>Security labels</td><td style="white-space:normal">The security column changed meaning three times across builds. Most sessions recorded only OPEN or WPA, so encryption could be analysed properly for 5 T-Deck sessions out of 83.</td></tr>
+        <tr><td>Indoor drift</td><td style="white-space:normal">One 57-minute stretch indoors wandered up to about 2.8 km from where the landmarks put it, with nothing in the file to mark it as weak.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="section">
+    <div class="label">THE ANOMALY</div>
+    <h2>A TWELVE-MINUTE TRIP THAT NEVER HAPPENED</h2>
+    <p>On May 7, 2026, between 13:24 and 13:36, a parked T-Deck Plus reported itself 556 km away, in the Sierra foothills of Amador County. It did not report a single wild point. It reported a track: 875 rows moving along a plausible path.</p>
+    <p>For the whole twelve minutes it kept hearing the same Wi-Fi networks and Bluetooth devices it hears every day where it was parked. The radios did not move. The coordinates did.</p>
+    <div class="note"><div class="nl">&#9656; WHAT THE DATA SUPPORTS</div>
+      <p>That pattern fits a receiver fault or a brief spoofed fix. The log cannot tell the two apart, because it recorded nothing about the satellites. This is the one such event in eight months, and it is the reason the firmware now logs GPS quality and refuses a jump the radios contradict.</p></div>
+  </div>
+
+  <div class="section">
+    <div class="label">TWO RECORDERS</div>
+    <h2>THE SAME ROADS, HEARD TWICE</h2>
+    <p>On two days both recorders rode in the same car: 236 shared minutes and about 125 km. That is enough to compare them, and they do not hear the same world.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>MEASURE</th><th>RESULT</th></tr></thead>
+      <tbody>
+        <tr><td>GPS, same second</td><td style="white-space:normal">Median 5.3 m apart, 95th percentile 46 m.</td></tr>
+        <tr><td>Signal strength</td><td style="white-space:normal">The Cardputer reads the same transmitter 6 to 9 dB stronger than the T-Deck.</td></tr>
+        <tr><td>Wi-Fi overlap on the road</td><td style="white-space:normal">Of 24,205 networks heard by either, 41% were heard by both, 45% by the Cardputer only and 13% by the T-Deck only.</td></tr>
+        <tr><td>Wi-Fi per sweep</td><td style="white-space:normal">The Cardputer keeps the strongest 24 networks per sweep to stay inside 320 KB of RAM. On the road, 39% of its sweeps were full.</td></tr>
+        <tr><td>Bluetooth names</td><td style="white-space:normal">The Cardputer scans passively and never asks a device for its name. It logged 9% of its Bluetooth rows with a name against the T-Deck's 16%.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Twice the two units' positions separated by tens of metres for half an hour around midday while their Bluetooth surroundings stopped matching. The two units had been carried apart. The logs showed that without being told.</p>
+    <div class="note"><div class="nl">&#9656; WHICH ONE IS RIGHT</div>
+      <p>The logs alone cannot settle it. Two receivers that disagree by five metres are both plausible, and neither is treated as the reference. The test that would settle it is simple: park both on a surveyed point under open sky for ten minutes and compare their GPS quality logs. That needs the new firmware, below.</p></div>
+  </div>
+
+  <div class="section">
+    <div class="label">THE CENSUS</div>
+    <h2>WHAT WAS IN THE AIR</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>WI-FI NETWORKS, BY KIND</th><th class="n">COUNT</th></tr></thead>
+      <tbody>
+        <tr><td>Home and personal names</td><td class="n">122,226</td></tr>
+        <tr><td>Hidden name</td><td class="n">65,417</td></tr>
+        <tr><td>Smart home and IoT</td><td class="n">50,192</td></tr>
+        <tr><td>ISP default names</td><td class="n">37,534</td></tr>
+        <tr><td>Campus and enterprise</td><td class="n">20,534</td></tr>
+        <tr><td>Business and guest</td><td class="n">14,712</td></tr>
+        <tr><td>Vehicles and dashcams</td><td class="n">12,416</td></tr>
+        <tr><td>Public and free Wi-Fi</td><td class="n">9,268</td></tr>
+      </tbody>
+    </table></div>
+    <p>Bluetooth is mostly anonymous by design. 427,161 of the 532,685 addresses were unnamed and randomised, which is the privacy feature working. Only about one address in ten carried a name.</p>
+    <p>The record was also searched for the signatures of common attack hardware: the Wi-Fi Pineapple address block, Flipper device names and the default network names of attack firmware. <strong>None were found.</strong> Those same checks are now part of Anomaly Watch.</p>
+  </div>
+
+  <div class="section" id="changed">
+    <div class="label">CONSEQUENCES</div>
+    <h2>WHAT CHANGED BECAUSE OF IT</h2>
+    <p>Each finding became a change in the firmware or in The Clinician. As of November 19, 2026 the firmware changes compile for the T-Deck Plus, T-LoRa Pager and Cardputer ADV and pass host tests. <strong>They have not been flashed to a device or released.</strong></p>
+    <div class="wrap"><table>
+      <thead><tr><th>FINDING</th><th>RESPONSE</th><th>STATUS</th></tr></thead>
+      <tbody>
+        <tr><td>No GPS quality</td><td style="white-space:normal">WarDrive records satellites used and in view, dilution of precision, per-satellite signal strength, 2D or 3D, and antenna faults. Each session writes a GNSS log beside its WiGLE file, and the accuracy column becomes an estimate in metres.</td><td><span class="st b">BUILT</span></td></tr>
+        <tr><td>The anomaly</td><td style="white-space:normal">A location guard holds back a jump when the networks around the device have not changed. A replay of the May 7 event is refused for all 720 seconds.</td><td><span class="st h">HOST TEST</span></td></tr>
+        <tr><td>Stale positions</td><td style="white-space:normal">Fixes older than five seconds, estimated fixes and impossible coordinates are not logged. A reader task keeps the fix fresh through long scans.</td><td><span class="st b">BUILT</span></td></tr>
+        <tr><td>Torn coordinates</td><td style="white-space:normal">One GPS feed behind one lock, so no reader sees half a fix.</td><td><span class="st b">BUILT</span></td></tr>
+        <tr><td>Bluetooth ceiling</td><td style="white-space:normal">Raised from 31 to 128 rows per scan on devices with PSRAM. The Cardputer's limits stay, because its memory does.</td><td><span class="st b">BUILT</span></td></tr>
+        <tr><td>Wrong chip tag</td><td style="white-space:normal">All 376 Espressif blocks, and network names are written as heard.</td><td><span class="st b">BUILT</span></td></tr>
+        <tr><td>Security labels</td><td style="white-space:normal">The column names the protocol: OPEN, WEP, WPA, WPA2, WPA3 and the mixed and enterprise modes.</td><td><span class="st b">BUILT</span></td></tr>
+        <tr><td>The audit itself</td><td style="white-space:normal">The landmark cross-check and the recorder comparison became <a class="i" href="the-clinician.html#fix-audit">Fix Audit</a>, a new app in The Clinician suite, so every new session gets the checks this record got once.</td><td><span class="st h">HOST TEST</span></td></tr>
+      </tbody>
+    </table></div>
+    <p>Details are on the <a class="i" href="pisces-moon.html#field">Pisces Moon OS</a> and <a class="i" href="the-clinician.html">Clinician</a> pages.</p>
+  </div>
+
+  <div class="section">
+    <div class="label">HONEST NOTES</div>
+    <h2>LIMITS OF THIS RECORD</h2>
+    <div class="note"><div class="nl">&#9656; ONE OPERATOR, TWO REGIONS</div>
+      <p>This is one person's driving. The roads are the roads that person drove, at the hours they drove them. Counts describe what was heard along those routes, not a survey of a city.</p></div>
+    <div class="note"><div class="nl">&#9656; FLOORS, NOT TOTALS</div>
+      <p>Scan ceilings, sweep timing and passive scanning all mean devices were missed. Bluetooth addresses also rotate, so one phone can appear as many addresses. Treat device counts as lower bounds on sightings, not as a count of things.</p></div>
+    <div class="note"><div class="nl">&#9656; THE FIXES ARE UNPROVEN IN THE FIELD</div>
+      <p>The firmware changes answer the findings on paper and in host tests. Whether they hold on a real drive is not known until they are flashed and a new record is audited the same way.</p></div>
+  </div>
+
+</div>
+
+<footer>
+  <a href="https://fluidfortune.com">FLUID FORTUNE</a> &nbsp;|&nbsp; <a href="pisces-moon.html">PISCES MOON OS</a> &nbsp;|&nbsp; <a href="the-clinician.html">THE CLINICIAN</a> &nbsp;|&nbsp; <a href="https://github.com/FluidFortune">GITHUB</a> &nbsp;|&nbsp; NOVEMBER 2026
+</footer>
+</body>
+</html>
