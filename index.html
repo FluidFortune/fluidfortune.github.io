@@ -158,6 +158,12 @@
     .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.1rem;margin:0 auto 1.5rem;max-width:640px}
     .footer-links a{font-family:'Share Tech Mono',monospace;font-size:.62rem;letter-spacing:.12em;color:#8b949e;text-decoration:none;transition:color .15s}
     .footer-links a:hover{color:#00ff41}
+    /* ── GAME LABS SCREENSHOT STRIP ───────────────────────────── */
+    .gl-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;margin:0 0 1.25rem}
+    .gl-strip a{display:block;line-height:0;border:1px solid #30363d;background:#050a05}
+    .gl-strip a:hover,.gl-strip a:focus-visible{border-color:#00c032;outline:none}
+    .gl-strip img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+    @media(max-width:700px){.gl-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
   </style>
 
 </head>
@@ -268,7 +274,7 @@
           <ul class="proj-toc-list">
             <li><a href="#flagship-cat">▶ FLAGSHIP — PISCES MOON OS</a></li>
             <li><a href="#analysis-cat">▶ FIELD ANALYSIS</a></li>
-            <li><a href="#games-cat">▶ GAME LABS — SETTLEMENT</a></li>
+            <li><a href="#games-cat">▶ GAME LABS — SETTLEMENT &amp; THE GAMELAB SUITE</a></li>
             <li><a href="#tools-cat">▶ TOOLS &amp; UTILITIES</a></li>
             <li><a href="#media-cat">▶ MEDIA &amp; CONTENT</a></li>
             <li><a href="#project-cat">▶ THE PROJECT</a></li>
@@ -337,11 +343,27 @@
               <span class="project-badge project-badge--live" style="margin-left:.25rem">● IN DEVELOPMENT</span>
             </div>
             <p class="project-desc">Every city begins somewhere. <strong>Settlement</strong>, from <strong>FluidFortune Game Labs</strong>, begins with one family, one house and one creek in the spring of 1824, and lets the valley grow from there or fail to: homestead, settlement, village, town, region. People are simulated one at a time, each with their own hunger, health, skills and life history. Nothing is forbidden except the physically impossible. Build on the floodplain if you like. The creek will have its say. Seasons, floods, a farming year, livestock, land claims, shared water, and a second family to trade with and owe are already in the game. Built in Godot 4. Local-first, like everything else here.</p>
-            <p class="project-desc" style="font-size:.75rem;font-style:italic;color:var(--text-muted)">The site is a design journal and a build log of the real game: what was planned, what was built, what playing it caught that the tests missed, and every decision with its reason.</p>
+            <p class="project-desc"><strong>The Settlement engine</strong> is not a one-game engine. Additional projects are being built on it, such as <strong>Kettle Driver</strong>.</p>
+            <p class="project-desc" style="font-size:.75rem;font-style:italic;color:var(--text-muted)">The development site is a design journal and a build log of the real game: what was planned, what was built, what playing it caught that the tests missed, and every decision with its reason.</p>
             <div class="project-links">
-              <a href="https://settlementproject.fluidfortune.com" class="btn btn--primary" target="_blank" rel="noopener">DESIGN JOURNAL →</a>
+              <a href="https://settlementproject.fluidfortune.com" class="btn btn--primary" target="_blank" rel="noopener">DEVELOPMENT SITE →</a>
               <a href="https://settlementproject.fluidfortune.com/buildlog.html" class="btn" target="_blank" rel="noopener">BUILD LOG</a>
               <a href="https://settlementproject.fluidfortune.com/roadmap.html" class="btn" target="_blank" rel="noopener">ROADMAP</a>
+            </div>
+          </article>
+
+          <!-- THE GAMELAB SUITE — eighteen arcade and sports games. Lives on game-labs.html; this card is the way in. -->
+          <article class="project-card project-card--wide" id="gamelab-suite" style="grid-column: 1 / -1;">
+            <div class="project-header">
+              <h3 class="project-name">THE GAMELAB SUITE</h3>
+              <span class="project-badge project-badge--alpha">18 GAMES</span>
+              <span class="project-badge project-badge--live" style="margin-left:.25rem">● IN DEVELOPMENT</span>
+            </div>
+            <p class="project-desc">The other half of <strong>FluidFortune Game Labs</strong>: eighteen arcade and sports games, most of them loud. Street soccer in a rooftop cage where the wire is in play. Downhill racing with an avalanche behind you. Curling with body checks. Pickleball where the kitchen is an actual kitchen. Tag-team wrestling in a thunderstorm, jet boats under Portland's bridges, a lumberjack circuit that ends with Bigfoot, and a pinball machine with a table for five of the others. Several began as game cards on the Pisces Moon handhelds and were rebuilt for a bigger screen. Built in Godot 4, played on a keyboard or a controller, on your own machine.</p>
+            <div class="gl-strip"><a href="game-labs.html#iron-and-steel-jam"><img src="img/game-labs/iron-and-steel-jam-1-640.jpg" alt="Iron &amp; Steel Jam: a dunk with confetti going off" width="640" height="400" loading="lazy" decoding="async"></a><a href="game-labs.html#cascade-crash"><img src="img/game-labs/cascade-crash-2-640.jpg" alt="Cascade Crash: the avalanche right behind the racer" width="640" height="400" loading="lazy" decoding="async"></a><a href="game-labs.html#turnbuckle-tempest"><img src="img/game-labs/turnbuckle-tempest-2-640.jpg" alt="Turnbuckle Tempest: a wrestler on an electrified turnbuckle" width="640" height="400" loading="lazy" decoding="async"></a><a href="game-labs.html#mud-and-thunder"><img src="img/game-labs/mud-and-thunder-1-640.jpg" alt="Mud &amp; Thunder: a truck throwing dirt in front of a grandstand" width="640" height="400" loading="lazy" decoding="async"></a><a href="game-labs.html#volcano-volley"><img src="img/game-labs/volcano-volley-2-640.jpg" alt="Volcano Volley: a fireball spike" width="640" height="400" loading="lazy" decoding="async"></a><a href="game-labs.html#cascades-world-wandering"><img src="img/game-labs/cascades-world-wandering-1-640.jpg" alt="Cascades: World Wandering: a bridge in the Columbia Gorge" width="640" height="400" loading="lazy" decoding="async"></a></div>
+            <div class="project-links">
+              <a href="game-labs.html" class="btn btn--primary">SEE EVERY GAME →</a>
+              <a href="game-labs.html#december" class="btn">THE DECEMBER TWELVE</a>
             </div>
           </article>
 
@@ -638,7 +660,7 @@
           <div class="side-project-card">
             <div class="side-project-name">PORTLAND</div>
             <div class="side-project-url">portland.fluidfortune.com</div>
-            <div class="side-project-desc">A standalone experience. Details forthcoming.</div>
+            <div class="side-project-desc">Portland, played in a browser: Harbor Drive, two Cascades games and a Portland simulator. Cascades has since grown into a full game at <a href="game-labs.html#cascades-world-wandering" style="color:inherit">Game Labs</a>.</div>
             <a href="https://portland.fluidfortune.com" class="side-project-link" target="_blank" rel="noopener">VISIT →</a>
           </div>
 

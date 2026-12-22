@@ -283,7 +283,7 @@
         <div class="tier-num">IN DEVELOPMENT</div>
         <div class="tier-title">ESP32-P4 + C6</div>
         <div class="tier-price">DUAL-MCU · SEPARATE REPOS · UNRELEASED</div>
-        <div class="tier-desc">An ESP32-P4 application processor (360 MHz dual RISC-V, 32 MB PSRAM) with an ESP32-C6 as its radio companion. First boot May 13, 2026. Three boards build from one tree: the LilyGO T-Display-P4 and the Elecrow CrowPanel 7" and 5". <strong>Confirmed on a T-Display-P4:</strong> the portrait touch UI, WiFi and BLE, the camera and the photo gallery. Audio, games, the radio scanners and the developer tools compile but have not been confirmed on hardware.</div>
+        <div class="tier-desc">An ESP32-P4 application processor (360 MHz dual RISC-V, 32 MB PSRAM) with an ESP32-C6 as its radio companion. First boot May 13, 2026. Four boards build from one tree: the M5Stack Tab5, the LilyGO T-Display-P4 and the Elecrow CrowPanel 7" and 5". <strong>Confirmed on a T-Display-P4:</strong> the portrait touch UI, WiFi and BLE, the camera and the photo gallery. Audio, games, the radio scanners and the developer tools compile but have not been confirmed on hardware.</div>
       </div>
     </div>
 
@@ -324,6 +324,7 @@
           <tr><td>Local AI</td><td>The TERMINAL app can answer from models running on your own computer through the Pisces AI Companion and Ollama, with no cloud key on the device. Gemini with an operator-supplied key remains an option. Keyboard handhelds first; kiosks next.</td></tr>
           <tr><td>Pisces Link</td><td>A host bridge that streams Cardputer, T-Embed and C5 radios over USB into The Clinician's live tab.</td></tr>
           <tr><td>LoRa presence beacon</td><td>While WarDrive runs, each device announces itself as a standard Meshtastic LongFast node, so Pisces devices and nearby Meshtastic nodes can see each other. Built and host-tested; not yet confirmed between two devices.</td></tr>
+          <tr><td>Cards on the P4</td><td>Games and apps that run from the SD card on the P4 boards, with nothing to flash. Five game cards so far: Cascades, Harbor Drive, Iron &amp; Steel, Mud &amp; Thunder and Moontide. Nine app cards: Sheets, Slides, Notes, Calc, Timer, QR codes, Flashcards, Morse and Pixels. In development. Three of the game cards have since been rebuilt as standalone games at <a href="game-labs.html" class="inline">Game Labs</a>.</td></tr>
           <tr><td>GPS quality and location guard</td><td>WarDrive now records how good its fix is and refuses positions it cannot stand behind. See <a href="#field" class="inline">the field record</a>, below.</td></tr>
         </tbody>
       </table>
@@ -389,8 +390,8 @@
     </div>
 
     <div class="note">
-      <div class="note-label">▸ BUILT, NOT FLASHED</div>
-      <p>As of November 19, 2026 this work compiles for the T-Deck Plus, T-LoRa Pager and Cardputer ADV and passes host tests, including a replay of the 556 km event that the guard holds for all 720 seconds. <strong>It has not been flashed to a device and is not in a release.</strong> The same parser and guard are ported to the P4, where they are checked on the host only.</p>
+      <div class="note-label">▸ IN THE FIELD SINCE NOVEMBER 26</div>
+      <p>This work compiles for the T-Deck Plus, T-LoRa Pager and Cardputer ADV and passes host tests, including a replay of the 556 km event that the guard holds for all 720 seconds. It went onto a T-Deck Plus on November 26, 2026, and has written a GPS log beside every session since: 37 logs and 18.4 hours of fixes by December 13. In that time the alarms for a position jump, frozen signal levels, a clock step, an altitude jump and a speed mismatch never fired. The guard held back the first fixes of three sessions, seven to fifteen seconds each time, until the position settled. Parked, the receiver claimed an error of 2.0 metres, and over 76 five-minute tests its positions stayed within 2.0 metres of their centre 68% of the time. <strong>The field record so far is from the T-Deck Plus, and the work is still not in a release.</strong> The same parser and guard are ported to the P4, where they are checked on the host only.</p>
       <p>One limit is known: if a session starts with a bad fix and the device has never saved a known place, it cannot tell which position is right. The GNSS log and Fix Audit catch that afterwards.</p>
     </div>
   </div>

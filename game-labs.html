@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Labs | Fluid Fortune</title>
+  <meta name="description" content="FluidFortune Game Labs is the part of the forge that builds games: Settlement, a settlement simulator with its own development site, and the GameLab suite of 18 arcade and sports games in Godot 4, with screenshots of every one.">
+  <link rel="canonical" href="https://fluidfortune.com/game-labs.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fluidfortune.com/game-labs.html">
+  <meta property="og:title" content="Game Labs | Fluid Fortune">
+  <meta property="og:description" content="Settlement, and the GameLab suite: 18 arcade and sports games in development, with screenshots of every one.">
+  <meta property="og:image" content="https://fluidfortune.com/img/game-labs/iron-and-steel-jam-1.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&display=swap">
+  <style>
+    :root{--black:#050a05;--deep:#0d1117;--surface:#161b22;--border:#30363d;--green:#00ff41;--green-dim:#00c032;--green-mute:#1a3a1a;--amber:#ffb700;--amber-dim:#cc9200;--blue:#58a6ff;--text:#e6edf3;--text-dim:#8b949e;--text-muted:#484f58;--mono:'Share Tech Mono',monospace;--ui:'Inter',sans-serif;--disp:'Orbitron',monospace;--w:1000px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--deep);color:var(--text);font-family:var(--ui);line-height:1.7}
+    body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(to bottom,transparent,transparent 2px,rgba(0,0,0,.1) 2px,rgba(0,0,0,.1) 4px);pointer-events:none;z-index:9999}
+    nav{background:var(--black);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+    nav a{font-family:var(--disp);font-size:.75rem;color:var(--green);text-decoration:none;letter-spacing:.12em}
+    nav a.b{font-family:var(--mono);font-size:.68rem;color:var(--text-dim)}
+    nav a:hover{color:#fff}
+    .hero{text-align:center;padding:5rem 1.5rem 3.5rem;max-width:var(--w);margin:0 auto}
+    .kick{font-family:var(--mono);font-size:.6rem;letter-spacing:.25em;color:var(--amber-dim);margin-bottom:1rem}
+    h1{font-family:var(--disp);font-size:clamp(2rem,7vw,3.6rem);color:#fff;font-weight:900;letter-spacing:.06em;line-height:1.1;margin-bottom:.6rem}
+    h1 span{color:var(--green);text-shadow:0 0 30px rgba(0,255,65,.35)}
+    .tag{font-family:var(--mono);font-size:.8rem;color:var(--text-dim);letter-spacing:.15em;margin-bottom:2rem}
+    .badges{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+    .badge{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;padding:.25rem .75rem;border:1px solid var(--amber-dim);color:var(--amber-dim)}
+    .btn{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;padding:.55rem 1.25rem;text-decoration:none;border:1px solid var(--green-mute);color:var(--green-dim);background:rgba(0,192,50,.05);margin:.25rem}
+    .btn:hover{background:var(--green-mute);color:var(--green)}
+    .btn.p{background:var(--amber-dim);color:var(--black);border-color:var(--amber)}
+    .main{max-width:var(--w);margin:0 auto;padding:0 1.5rem 4rem}
+    .section{border-top:1px solid var(--border);margin-top:3rem;padding-top:3rem}
+    .label{font-family:var(--mono);font-size:.55rem;letter-spacing:.2em;color:var(--text-muted);margin-bottom:.5rem}
+    h2{font-family:var(--disp);font-size:clamp(.95rem,2.5vw,1.2rem);color:var(--amber);letter-spacing:.08em;margin-bottom:1.25rem;line-height:1.3}
+    p{margin-bottom:1.1rem;color:var(--text-dim)}
+    strong{color:var(--text)}
+    a.i{color:var(--amber-dim);font-family:var(--mono);font-size:.85em}
+    .note{border:1px solid var(--border);border-left:3px solid var(--amber-dim);background:var(--surface);padding:1rem 1.25rem;margin:1.5rem 0}
+    .note .nl{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;color:var(--amber-dim);margin-bottom:.5rem}
+    .note p{font-size:.88rem}
+    .note p:last-child{margin-bottom:0}
+    .jump{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 2rem}
+    .jump a{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--green-dim);text-decoration:none;border:1px solid var(--green-mute);padding:.25rem .6rem}
+    .jump a:hover{background:var(--green-mute);color:var(--green)}
+    .game{border:1px solid var(--border);border-top:3px solid var(--green-mute);background:var(--surface);padding:1.25rem 1.25rem 1.1rem;margin:0 0 1.5rem;scroll-margin-top:4.5rem}
+    .gh{display:flex;align-items:baseline;gap:.9rem;flex-wrap:wrap;margin-bottom:.6rem}
+    .game h3{font-family:var(--disp);font-size:1rem;color:#fff;letter-spacing:.08em;line-height:1.3}
+    .gt{font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;color:var(--amber-dim);border:1px solid var(--amber-dim);padding:.1rem .5rem;white-space:nowrap}
+    .game p{font-size:.9rem;margin-bottom:1rem}
+    .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+    .shots a{display:block;border:1px solid var(--border);background:var(--black);line-height:0}
+    .shots a:hover,.shots a:focus-visible{border-color:var(--green-dim);outline:none}
+    .shots img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+    .shots.w img{aspect-ratio:16/9}
+    .section[id]{scroll-margin-top:3.5rem}
+    footer{border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;font-family:var(--mono);font-size:.62rem;color:var(--text-muted)}
+    footer a{color:var(--green-dim);text-decoration:none}
+    @media(max-width:700px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots a:first-child{grid-column:1/-1}.hero{padding-top:3.5rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="https://fluidfortune.com">FLUID FORTUNE</a>
+  <a class="b" href="index.html#games-cat">&larr; ALL PROJECTS</a>
+  <a class="b" href="#settlement">SETTLEMENT</a>
+  <a class="b" href="#suite">THE GAMES</a>
+</nav>
+
+<div class="hero">
+  <div class="kick">FLUID FORTUNE &mdash; GAME LABS</div>
+  <h1>GAME <span>LABS</span></h1>
+  <div class="tag">THE PART OF THE FORGE THAT BUILDS GAMES.</div>
+  <div class="badges"><span class="badge">GODOT 4</span><span class="badge">KEYBOARD OR CONTROLLER</span><span class="badge">RUNS ON YOUR OWN MACHINE</span><span class="badge">IN DEVELOPMENT</span></div>
+  <a class="btn p" href="https://settlementproject.fluidfortune.com" target="_blank" rel="noopener">SETTLEMENT DEVELOPMENT SITE &rarr;</a>
+  <a class="btn" href="#suite">THE EIGHTEEN GAMES</a>
+</div>
+
+<div class="main">
+
+  <div class="section" style="margin-top:0;border-top:none;padding-top:0">
+    <div class="label">WHAT IT IS</div>
+    <h2>ONE LONG GAME, AND A SHELF OF LOUD ONES</h2>
+    <p>FluidFortune Game Labs is where the forge builds games. It has two halves. <strong>Settlement</strong> is the long one: a simulation of a valley that starts with a single family in 1824, with a development site that records every decision. The <strong>GameLab suite</strong> is the other half: eighteen arcade and sports games, most of them loud, several of them set in the Pacific Northwest, and one of them a pinball machine built out of five of the others.</p>
+    <p>Everything here is built in Godot 4, runs on the player's own machine and plays on a keyboard or a controller. Several of the games started life as game cards on the Pisces Moon handhelds and were rebuilt here for a bigger screen.</p>
+  </div>
+
+  <div class="section" id="settlement">
+    <div class="label">THE LONG GAME</div>
+    <h2>SETTLEMENT</h2>
+    <p>Every city begins somewhere. Settlement begins with one family, one house and one creek in the spring of 1824, and lets the valley grow from there or fail to: homestead, settlement, village, town, region. People are simulated one at a time, each with their own hunger, health, skills and life history. Nothing is forbidden except the physically impossible. Build on the floodplain if you like. The creek will have its say.</p>
+    <p>Settlement is developed in the open. Its development site is a design journal and a build log of the real game: what was planned, what was built, what playing it caught that the tests missed, and every decision with its reason.</p>
+    <a class="btn p" href="https://settlementproject.fluidfortune.com" target="_blank" rel="noopener">SETTLEMENT DEVELOPMENT SITE &rarr;</a>
+    <a class="btn" href="https://settlementproject.fluidfortune.com/buildlog.html" target="_blank" rel="noopener">BUILD LOG</a>
+    <a class="btn" href="https://settlementproject.fluidfortune.com/roadmap.html" target="_blank" rel="noopener">ROADMAP</a>
+    <div class="note"><div class="nl">&#9656; THE SETTLEMENT ENGINE</div>
+      <p>Settlement is not the only thing its engine will run. Additional projects are being built on the Settlement engine, such as <strong>Kettle Driver</strong>.</p></div>
+  </div>
+
+  <div class="section" id="suite">
+    <div class="label">THE GAMELAB SUITE</div>
+    <h2>FROM THE HANDHELD TO THE BIG SCREEN</h2>
+    <p>The first six. Four of them began on the Pisces Moon handhelds, as game cards or as the P4's own arcade games, and were rebuilt in Godot. Select any screenshot to open it full size.</p>
+    <div class="jump"><a href="#cascades-world-wandering">CASCADES: WORLD WANDERING</a> <a href="#iron-and-steel-jam">IRON &AMP; STEEL JAM</a> <a href="#mud-and-thunder">MUD &AMP; THUNDER</a> <a href="#pigskin-panic">PIGSKIN PANIC</a> <a href="#roid-rage-baseball">ROID RAGE BASEBALL</a> <a href="#murder-hockey">MURDER HOCKEY</a></div>
+  <article class="game" id="cascades-world-wandering">
+    <div class="gh"><h3>CASCADES: WORLD WANDERING</h3><span class="gt">ROLE-PLAYING</span></div>
+    <p>A role-playing game that grew out of the original Cascades game card. You are Portland's incoming commissioner, and a routine Willamette crossing project leads to a missing aqueduct, a secret council and a valve that can redirect water across the Pacific Coast. Walk Portland, the Columbia Gorge, Woodburn, Los Angeles and Lakeview in three views: behind the shoulder, first person, or the original overhead map. Gather evidence, keep three factions on side, and win hearings one objection at a time.</p>
+    <div class="shots w"><a href="img/game-labs/cascades-world-wandering-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/cascades-world-wandering-1-640.jpg" alt="Cascades: World Wandering: crossing a bridge in the Columbia Gorge, seen from behind the commissioner" width="640" height="360" loading="lazy" decoding="async"></a><a href="img/game-labs/cascades-world-wandering-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/cascades-world-wandering-2-640.jpg" alt="Cascades: World Wandering: downtown Portland in the overhead map view" width="640" height="360" loading="lazy" decoding="async"></a><a href="img/game-labs/cascades-world-wandering-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/cascades-world-wandering-3-640.jpg" alt="Cascades: World Wandering: the Willamette hearing, with its choices to call a vote, cite evidence or fund a fix" width="640" height="360" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="iron-and-steel-jam">
+    <div class="gh"><h3>IRON &AMP; STEEL JAM</h3><span class="gt">THREE-ON-THREE BASKETBALL</span></div>
+    <p>Three-on-three arcade basketball, a 3D edition of the original Pisces Moon game. Your trio takes on eight made-up teams from real cities, from the Orlando Sunburn up to the Los Angeles Neon. First to 21 wins, or whoever leads when the 2:30 clock runs out, and a tie goes to sudden death. Beat the Neon to unlock the Spaceship court.</p>
+    <div class="shots w"><a href="img/game-labs/iron-and-steel-jam-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/iron-and-steel-jam-1-640.jpg" alt="Iron &amp; Steel Jam: a dunk with confetti going off behind the backboard" width="640" height="360" loading="lazy" decoding="async"></a><a href="img/game-labs/iron-and-steel-jam-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/iron-and-steel-jam-2-640.jpg" alt="Iron &amp; Steel Jam: a slam dunk for two against the Sunburn" width="640" height="360" loading="lazy" decoding="async"></a><a href="img/game-labs/iron-and-steel-jam-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/iron-and-steel-jam-3-640.jpg" alt="Iron &amp; Steel Jam: a layup on the neon Spaceship court" width="640" height="360" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="mud-and-thunder">
+    <div class="gh"><h3>MUD &AMP; THUNDER</h3><span class="gt">STADIUM OFF-ROAD RACING</span></div>
+    <p>Stadium off-road racing, ported from the Pisces Moon game card. Four trucks, four laps and a dirt track inside a 3D stadium. A season runs through twelve tracks. Prize money buys tires, shocks, engine, top speed and nitro in the parts shop, and the other drivers shop too. A new truck is slow on purpose. The speed comes from the shop.</p>
+    <div class="shots w"><a href="img/game-labs/mud-and-thunder-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/mud-and-thunder-1-640.jpg" alt="Mud &amp; Thunder: a truck throwing dirt in front of a full grandstand" width="640" height="360" loading="lazy" decoding="async"></a><a href="img/game-labs/mud-and-thunder-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/mud-and-thunder-2-640.jpg" alt="Mud &amp; Thunder: three trucks through a banked turn, chase camera" width="640" height="360" loading="lazy" decoding="async"></a><a href="img/game-labs/mud-and-thunder-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/mud-and-thunder-3-640.jpg" alt="Mud &amp; Thunder: trucks clearing the water hazard at night" width="640" height="360" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="pigskin-panic">
+    <div class="gh"><h3>PIGSKIN PANIC</h3><span class="gt">SEVEN-ON-SEVEN FOOTBALL</span></div>
+    <p>Seven-on-seven arcade football, a standalone version of the game from the Pisces Moon P4 handheld. Pick a play, run it, and do it again for four 2:30 quarters. A game tied after four goes to overtime, so every game has a winner.</p>
+    <div class="shots w"><a href="img/game-labs/pigskin-panic-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/pigskin-panic-1-640.jpg" alt="Pigskin Panic: both teams at the line, seen from field level" width="640" height="360" loading="lazy" decoding="async"></a><a href="img/game-labs/pigskin-panic-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/pigskin-panic-2-640.jpg" alt="Pigskin Panic: a completed pass for 19 yards" width="640" height="360" loading="lazy" decoding="async"></a><a href="img/game-labs/pigskin-panic-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/pigskin-panic-3-640.jpg" alt="Pigskin Panic: the playbook, with routes drawn on the field" width="640" height="360" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="roid-rage-baseball">
+    <div class="gh"><h3>ROID RAGE BASEBALL</h3><span class="gt">ARCADE BASEBALL</span></div>
+    <p>Arcade baseball built around the three true outcomes. Play both halves of a three-inning game against the Heat, who get angrier and harder to hit the further behind they fall. Extra innings settle ties, a half-inning ends after seven runs, and a ten-run lead ends the game early.</p>
+    <div class="shots w"><a href="img/game-labs/roid-rage-baseball-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/roid-rage-baseball-1-640.jpg" alt="Roid Rage Baseball: the view from the mound, with the pitch menu" width="640" height="360" loading="lazy" decoding="async"></a><a href="img/game-labs/roid-rage-baseball-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/roid-rage-baseball-2-640.jpg" alt="Roid Rage Baseball: a batter admiring one" width="640" height="360" loading="lazy" decoding="async"></a><a href="img/game-labs/roid-rage-baseball-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/roid-rage-baseball-3-640.jpg" alt="Roid Rage Baseball: a 633 foot home run leaving the park over the fireworks" width="640" height="360" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="murder-hockey">
+    <div class="gh"><h3>MURDER HOCKEY</h3><span class="gt">THREE-ON-THREE HOCKEY</span></div>
+    <p>The Butchers and the Bruisers play three-on-three with goalies at the Meat Locker, and the ref has lost the room. Knockdowns have their own tally, but goals decide the match. An angled camera follows the puck and resets to a wider shot at each face-off.</p>
+    <div class="shots"><a href="img/game-labs/murder-hockey-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/murder-hockey-1-640.jpg" alt="Murder Hockey: a scramble along the boards" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/murder-hockey-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/murder-hockey-2-640.jpg" alt="Murder Hockey: a check at centre ice" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/murder-hockey-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/murder-hockey-3-640.jpg" alt="Murder Hockey: the puck in the net" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  </div>
+
+  <div class="section" id="december">
+    <div class="label">THE GAMELAB SUITE</div>
+    <h2>THE DECEMBER TWELVE</h2>
+    <p>Twelve more, built in December 2026. Most are one sport with one thing badly wrong with it.</p>
+    <div class="jump"><a href="#cage-kickers">CAGE KICKERS</a> <a href="#cascade-crash">CASCADE CRASH</a> <a href="#crash-pit">CRASH PIT</a> <a href="#jammer-riot">JAMMER RIOT</a> <a href="#juice-games">JUICE GAMES</a> <a href="#murder-curling">MURDER CURLING</a> <a href="#pickle-panic">PICKLE PANIC</a> <a href="#pisces-pinball">PISCES PINBALL</a> <a href="#timber-rumble">TIMBER RUMBLE</a> <a href="#turnbuckle-tempest">TURNBUCKLE TEMPEST</a> <a href="#volcano-volley">VOLCANO VOLLEY</a> <a href="#willamette-wake">WILLAMETTE WAKE</a></div>
+  <article class="game" id="cage-kickers">
+    <div class="gh"><h3>CAGE KICKERS</h3><span class="gt">STREET SOCCER</span></div>
+    <p>Four-a-side street soccer in a chain-link cage on a city rooftop at night. There is no ref and there are no fouls. The cage is in play, so the ball comes off the wire like a puck off the boards, and one-twos off the cage are half the game. Charge a shot and let go in the green for a screamer. A goal that came off the cage counts double. It always rains.</p>
+    <div class="shots"><a href="img/game-labs/cage-kickers-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/cage-kickers-1-640.jpg" alt="Cage Kickers: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/cage-kickers-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/cage-kickers-2-640.jpg" alt="Cage Kickers: a shoulder charge that flattens the man on the ball" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/cage-kickers-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/cage-kickers-3-640.jpg" alt="Cage Kickers: a bank shot off the cage, worth double" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="cascade-crash">
+    <div class="gh"><h3>CASCADE CRASH</h3><span class="gt">DOWNHILL RACING</span></div>
+    <p>Downhill racing on the volcanoes of the Cascades, with an avalanche chasing the pack. You and five computer racers, skiers and snowboarders, bomb down six mountains from Mt. Hood to the Crater Lake rim. Carve the gates, tuck for speed and land clean to fill the turbo. Behind you the mountain lets go, and it gets faster all the way down.</p>
+    <div class="shots"><a href="img/game-labs/cascade-crash-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/cascade-crash-1-640.jpg" alt="Cascade Crash: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/cascade-crash-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/cascade-crash-2-640.jpg" alt="Cascade Crash: the avalanche right behind the racer" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/cascade-crash-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/cascade-crash-3-640.jpg" alt="Cascade Crash: big air through the trees" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="crash-pit">
+    <div class="gh"><h3>CRASH PIT</h3><span class="gt">DEMOLITION DERBY</span></div>
+    <p>A demolition derby in the mud, built on Mud &amp; Thunder's trucks. Four trucks go into the bowl and the last one still running wins the night. Every side of a truck takes its own damage, so bumpers are tough and doors are not. Panels fly off, glass breaks and wheels come off. All night the mud creeps in from the walls, and a truck that sits in the deep stuff too long is stuck and out.</p>
+    <div class="shots"><a href="img/game-labs/crash-pit-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/crash-pit-1-640.jpg" alt="Crash Pit: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/crash-pit-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/crash-pit-2-640.jpg" alt="Crash Pit: a nitro ram into a door, in slow motion" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/crash-pit-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/crash-pit-3-640.jpg" alt="Crash Pit: the last two trucks standing in the mud" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="jammer-riot">
+    <div class="gh"><h3>JAMMER RIOT</h3><span class="gt">ROLLER DERBY</span></div>
+    <p>Five-on-five arcade roller derby on a banked oval, in a neon warehouse with the crowd right up against the rail. Skate as your jammer, or switch to a blocker to hit, wall up and whip her forward. The first jammer legally through the pack becomes lead jammer and can call the jam off. Bouts run three, five or seven jams, and six teams play a league season.</p>
+    <div class="shots"><a href="img/game-labs/jammer-riot-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/jammer-riot-1-640.jpg" alt="Jammer Riot: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/jammer-riot-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/jammer-riot-2-640.jpg" alt="Jammer Riot: a blocker whipping the jammer forward" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/jammer-riot-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/jammer-riot-3-640.jpg" alt="Jammer Riot: an apex jump over the inside line" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="juice-games">
+    <div class="gh"><h3>JUICE GAMES</h3><span class="gt">TRACK AND FIELD</span></div>
+    <p>Arcade track and field starring the Roid Rage Baseball crew. Five events against three computer rivals: the 100 m dash, hammer throw, pole vault, shot put and 110 m hurdles. Mash buttons and nail the timing windows. Push the meter past the red line to hulk out, and the next timing is either a gigantic result or a faceplant.</p>
+    <div class="shots"><a href="img/game-labs/juice-games-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/juice-games-1-640.jpg" alt="Juice Games: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/juice-games-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/juice-games-2-640.jpg" alt="Juice Games: a sprinter hulking out in the 100 m dash" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/juice-games-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/juice-games-3-640.jpg" alt="Juice Games: clearing 5.40 m in the pole vault" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="murder-curling">
+    <div class="gh"><h3>MURDER CURLING</h3><span class="gt">CURLING, WITH BODY CHECKS</span></div>
+    <p>Curling with body checks, from the Murder Hockey universe. The Butchers and the Bruisers have taken their grudge to the Meat Locker. The stones run on real curling physics: they curl, they carry when you sweep, and they hit and roll the way granite does. The other team is allowed to skate out and flatten your sweepers, and some stones are loaded. One explodes, one freezes solid, and one calls a meat hook down from the rafters.</p>
+    <div class="shots"><a href="img/game-labs/murder-curling-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/murder-curling-1-640.jpg" alt="Murder Curling: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/murder-curling-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/murder-curling-2-640.jpg" alt="Murder Curling: sweepers working a stone down the sheet" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/murder-curling-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/murder-curling-3-640.jpg" alt="Murder Curling: a meat hook coming down on the house" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="pickle-panic">
+    <div class="gh"><h3>PICKLE PANIC</h3><span class="gt">ARCADE PICKLEBALL</span></div>
+    <p>Fast two-on-two arcade pickleball at a sunset community court where the kitchen is an actual kitchen. The rules are real: an underhand diagonal serve, the two-bounce rule, side-out scoring to 11 and no volleying from the non-volley zone. Here that zone is checkered diner tile with grills along the sidelines, and if you volley from in there the grill flares and you leave with smoking eyebrows.</p>
+    <div class="shots"><a href="img/game-labs/pickle-panic-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/pickle-panic-1-640.jpg" alt="Pickle Panic: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/pickle-panic-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/pickle-panic-2-640.jpg" alt="Pickle Panic: a kitchen fire after a volley from the non-volley zone" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/pickle-panic-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/pickle-panic-3-640.jpg" alt="Pickle Panic: a smash at the net" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="pisces-pinball">
+    <div class="gh"><h3>PISCES PINBALL</h3><span class="gt">PINBALL</span></div>
+    <p>A pinball machine built out of the suite's own games. Five full tables, each made from one game's colors, names, sounds and jokes: a goalie slides across the net on the Meat Locker, and the orbits are a race track on the Thunder Bowl. The ball runs on its own pinball physics, with flippers you can cradle and post-pass with, slingshots, drop targets, ramps, multiball, nudging and TILT.</p>
+    <div class="shots"><a href="img/game-labs/pisces-pinball-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/pisces-pinball-1-640.jpg" alt="Pisces Pinball: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/pisces-pinball-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/pisces-pinball-2-640.jpg" alt="Pisces Pinball: the Backboard Breaker table after the glass goes" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/pisces-pinball-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/pisces-pinball-3-640.jpg" alt="Pisces Pinball: a field goal on the Two-Minute Drill table" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="timber-rumble">
+    <div class="gh"><h3>TIMBER RUMBLE</h3><span class="gt">LUMBERJACK CIRCUIT</span></div>
+    <p>A Pacific Northwest lumberjack circuit. Pick a logger and tour six festival towns in Oregon and Washington, from Sisters to Mt. Hood. Every stop is five events against three rivals: axe throw, log rolling, speed climb, hot saw and standing block chop. Points carry from town to town and the finale pays double. At the final meet, Bigfoot comes out of the trees.</p>
+    <div class="shots"><a href="img/game-labs/timber-rumble-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/timber-rumble-1-640.jpg" alt="Timber Rumble: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/timber-rumble-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/timber-rumble-2-640.jpg" alt="Timber Rumble: losing the log roll and going in the drink" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/timber-rumble-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/timber-rumble-3-640.jpg" alt="Timber Rumble: Bigfoot entering the final meet" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="turnbuckle-tempest">
+    <div class="gh"><h3>TURNBUCKLE TEMPEST</h3><span class="gt">TAG-TEAM WRESTLING</span></div>
+    <p>Tag-team wrestling, outdoors, in a thunderstorm. Trade strikes, win the lock-up to pick your slam, run the ropes and fly off the top rope. As the match goes on the rain gets heavier and the canvas gets slick. Then lightning starts hitting the turnbuckles. A post that just got hit stays electrified for a few seconds, and whipping somebody into it shows his skeleton.</p>
+    <div class="shots"><a href="img/game-labs/turnbuckle-tempest-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/turnbuckle-tempest-1-640.jpg" alt="Turnbuckle Tempest: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/turnbuckle-tempest-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/turnbuckle-tempest-2-640.jpg" alt="Turnbuckle Tempest: a wrestler lit up on an electrified turnbuckle" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/turnbuckle-tempest-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/turnbuckle-tempest-3-640.jpg" alt="Turnbuckle Tempest: a dive from the top rope" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="volcano-volley">
+    <div class="gh"><h3>VOLCANO VOLLEY</h3><span class="gt">BEACH VOLLEYBALL</span></div>
+    <p>Two-on-two beach volleyball on black sand in the crater of an active volcano. Time the jump at the top and the ball catches fire for a fireball spike that cracks the sand where it lands. Vents on the court rumble, glow and blow. Every ten points the volcano itself erupts and lava bombs rain down. One set to 15, win by 2.</p>
+    <div class="shots"><a href="img/game-labs/volcano-volley-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/volcano-volley-1-640.jpg" alt="Volcano Volley: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/volcano-volley-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/volcano-volley-2-640.jpg" alt="Volcano Volley: a fireball spike" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/volcano-volley-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/volcano-volley-3-640.jpg" alt="Volcano Volley: the volcano erupting behind the court" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  <article class="game" id="willamette-wake">
+    <div class="gh"><h3>WILLAMETTE WAKE</h3><span class="gt">JET BOAT RACING</span></div>
+    <p>Jet boat racing on Oregon's rivers: under Portland's bridges, below Willamette Falls, along the Columbia River Gorge, under Bonneville Dam and through the kiteboarders at Hood River. Between laps the dam lets go or holds back, and the river comes up or drops while you race, opening and closing the shortcuts. Six races make a season, and prize money buys parts in the boat shop.</p>
+    <div class="shots"><a href="img/game-labs/willamette-wake-1.jpg" target="_blank" rel="noopener"><img src="img/game-labs/willamette-wake-1-640.jpg" alt="Willamette Wake: the title screen" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/willamette-wake-2.jpg" target="_blank" rel="noopener"><img src="img/game-labs/willamette-wake-2-640.jpg" alt="Willamette Wake: a nitro run under a bridge" width="640" height="400" loading="lazy" decoding="async"></a><a href="img/game-labs/willamette-wake-3.jpg" target="_blank" rel="noopener"><img src="img/game-labs/willamette-wake-3-640.jpg" alt="Willamette Wake: a boat launched off a logjam" width="640" height="400" loading="lazy" decoding="async"></a></div>
+  </article>
+  </div>
+
+  <div class="section" id="bench">
+    <div class="label">ALSO ON THE BENCH</div>
+    <h2>THE VERY ANGRY LAZER</h2>
+    <p>One lazer, on tour, with no strategy and escalating fury. A portrait, phone-first game in Godot: the Lazer is on a world tour, and every stop makes it angrier. It grows, heats from deep red to white-hot and fires faster, and the music builds with the rage. The first stop is a rave. The second is an arcade where the falling blocks are the enemy. No screenshots yet.</p>
+  </div>
+
+  <div class="section">
+    <div class="label">HONEST NOTES</div>
+    <h2>WHERE ALL OF THIS STANDS</h2>
+    <div class="note"><div class="nl">&#9656; IN DEVELOPMENT</div>
+      <p>Nothing on this page has been released. The screenshots are from working builds, taken in December 2026, and the games will change before anyone else plays them.</p></div>
+  </div>
+
+</div>
+
+<footer>
+  <a href="https://fluidfortune.com">FLUID FORTUNE</a> &nbsp;|&nbsp; <a href="index.html#games-cat">ALL PROJECTS</a> &nbsp;|&nbsp; <a href="https://settlementproject.fluidfortune.com" target="_blank" rel="noopener">SETTLEMENT</a> &nbsp;|&nbsp; <a href="pisces-moon.html">PISCES MOON OS</a> &nbsp;|&nbsp; <a href="https://github.com/FluidFortune">GITHUB</a> &nbsp;|&nbsp; DECEMBER 2026
+</footer>
+</body>
+</html>
